@@ -1,0 +1,78 @@
+% Compile with: lualatex hentaigana-doc.tex
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=25mm]{geometry}
+\usepackage{multicol}
+\usepackage{hentaigana}
+\usepackage{luatexja-fontspec}
+\setmainjfont{HaranoAjiMincho-Regular.otf}
+\usepackage{xcolor}
+\usepackage[colorlinks,urlcolor=blue!50!black]{hyperref}
+\newcommand\cs[1]{\texttt{\textbackslash #1}}
+\setlength\parindent{0pt}\setlength\parskip{6pt}
+\title{The \textsf{hentaigana} package\\[4pt]\Large Typeset the 286 hentaigana of Unicode by name}
+\author{Koseki Megane\\\small\href{mailto:contact@kosekimegane.com}{contact@kosekimegane.com}}
+\date{Version 1.0, 1 January 2027}
+\begin{document}
+\maketitle
+
+Hentaigana (変体仮名) are the cursive kana that were in everyday use until the kana were standardised in 1900.
+They fill old letters, woodblock books and family registers, and they survive on shop signs.
+Unicode encodes 286 of them, but they are hard to type and few fonts contain them.
+This package gives each one a short name and supplies the font.
+
+\section{Quick start}
+\begin{verbatim}
+\documentclass{article}
+\usepackage{hentaigana}
+\begin{document}
+Many soba shops still write \hentaigana{so-5}\hentaigana{ha-8}.
+\end{document}
+\end{verbatim}
+Result: Many soba shops still write \hentaigana{so-5}\hentaigana{ha-8}.
+
+Compile with LuaLaTeX or XeLaTeX. The names are the official Unicode names without the words
+“Hentaigana letter”: \texttt{HENTAIGANA LETTER KA-1} becomes \texttt{ka-1}.
+Unicode writes \texttt{si}, \texttt{ti}, \texttt{tu} and \texttt{hu}; the spellings
+\texttt{shi}, \texttt{chi}, \texttt{tsu} and \texttt{fu} work too.
+The archaic \emph{ye}, U+1B001, is called \texttt{ye}.
+
+\section{Commands}
+\begin{tabular}{@{}lll@{}}
+\cs{hentaigana}\{\emph{name}\} & the sign & \hentaigana{ka-1}\\
+\cs{hentaiganakanji}\{\emph{name}\} & its parent kanji & \hentaiganakanji{ka-1}\\
+\cs{hentaiganakana}\{\emph{name}\} & the kana used today & \hentaiganakana{ka-1}\\
+\cs{hentaiganasound}\{\emph{name}\} & its sound & \hentaiganasound{ka-1}\\
+\cs{hentaiganacode}\{\emph{name}\} & its code point & \hentaiganacode{ka-1}
+\end{tabular}
+
+\cs{hentaiganakanji} and \cs{hentaiganakana} print Japanese text in the current font, so load a Japanese
+font for them, for example with \textsf{luatexja-fontspec} or \textsf{xeCJK}.
+
+\cs{hentaiganaforeach}\{\emph{code}\} runs \emph{code} once for each sign, in Unicode order, with the name in \texttt{\#1}.
+The chart below is made with it.
+
+The font command \cs{hentaiganafont} switches to the hentaigana font, for text typed directly in Unicode.
+
+\section{Another font}
+The package option \texttt{font} takes a font name or a file name:
+\begin{verbatim}
+\usepackage[font=MyHentaiganaFont.otf]{hentaigana}
+\end{verbatim}
+
+\section{All the signs}
+\begin{multicols}{5}\raggedright
+\setlength\parskip{0pt}
+\hentaiganaforeach{\makebox[9mm][l]{\LARGE\hentaigana{#1}\strut}\makebox[6mm][l]{\hentaiganakanji{#1}}{\footnotesize\texttt{#1}}\par}
+\end{multicols}
+
+\section{Sources and limits}
+Sounds and parent kanji follow the Unicode chart \href{https://www.unicode.org/charts/PDF/U1B000.pdf}{Kana Supplement} and \href{https://www.unicode.org/charts/PDF/U1B100.pdf}{Kana Extended-A}.
+A searchable version of the chart is at \url{https://kosekimegane.com/en/hentaigana-chart},
+and the table is available as CSV at \url{https://kosekimegane.com/en/data}.
+The package and its data were prepared with the help of AI and tested with LuaLaTeX and XeLaTeX.
+Please send corrections to the address above.
+
+\section{License}
+The package is under the \LaTeX{} Project Public License 1.3c or later.
+The bundled font, Noto Serif Hentaigana, is © 2023 The Noto Project Authors, under the SIL Open Font License 1.1 (see \texttt{OFL.txt}).
+\end{document}

@@ -1,0 +1,122 @@
+%% hentaigana.sty
+%% Copyright (C) 2027 Koseki Megane <contact@kosekimegane.com>
+%%
+%% This work may be distributed and/or modified under the conditions of the
+%% LaTeX Project Public License, either version 1.3c of this license or (at
+%% your option) any later version. The latest version of this license is in
+%% https://www.latex-project.org/lppl.txt
+%%
+%% This work has the LPPL maintenance status `maintained'.
+%% The Current Maintainer of this work is Koseki Megane.
+%%
+%% This work consists of the files hentaigana.sty, hentaigana-data.def,
+%% hentaigana-doc.tex and the derived file hentaigana-doc.pdf.
+%% The font NotoSerifHentaigana-Regular.ttf has its own license, see OFL.txt.
+\NeedsTeXFormat{LaTeX2e}[2020-10-01]
+\RequirePackage{iftex}
+\iftutex\else
+  \PackageError{hentaigana}{LuaLaTeX or XeLaTeX is required}%
+    {Compile this document with lualatex or xelatex.}%
+  \expandafter\endinput
+\fi
+\RequirePackage{fontspec}
+\ProvidesExplPackage{hentaigana}{2027-01-01}{1.0}
+  {Typeset the 286 hentaigana of Unicode by name}
+
+\tl_new:N \l__hentaigana_font_tl
+\keys_define:nn { hentaigana }
+  {
+    font .tl_set:N = \l__hentaigana_font_tl ,
+    font .initial:n = NotoSerifHentaigana-Regular.ttf ,
+  }
+\IfFormatAtLeastTF { 2022-06-01 }
+  { \ProcessKeyOptions [ hentaigana ] }
+  { \RequirePackage { l3keys2e } \ProcessKeysOptions { hentaigana } }
+
+\exp_args:NNV \newfontfamily \hentaiganafont \l__hentaigana_font_tl
+
+\prop_new:N \g__hentaigana_code_prop
+\prop_new:N \g__hentaigana_kanji_prop
+\prop_new:N \g__hentaigana_sound_prop
+\prop_new:N \g__hentaigana_kana_prop
+\seq_new:N  \g__hentaigana_keys_seq
+\tl_new:N   \l__hentaigana_key_tl
+\tl_new:N   \l__hentaigana_value_tl
+
+\msg_new:nnn { hentaigana } { unknown }
+  { There~is~no~hentaigana~named~`#1'.~Names~look~like~`ka-1'. }
+
+\cs_new_protected:Npn \__hentaigana_add:nnnnn #1#2#3#4#5
+  {
+    \seq_gput_right:Nn \g__hentaigana_keys_seq {#1}
+    \prop_gput:Nnn \g__hentaigana_code_prop  {#1} {#2}
+    \prop_gput:Nnn \g__hentaigana_kanji_prop {#1} {#3}
+    \prop_gput:Nnn \g__hentaigana_sound_prop {#1} {#4}
+    \prop_gput:Nnn \g__hentaigana_kana_prop  {#1} {#5}
+  }
+\file_input:n { hentaigana-data.def }
+
+% Unicode writes si, ti, tu, hu. Hepburn spellings are accepted too.
+\cs_new_protected:Npn \__hentaigana_key:n #1
+  {
+    \tl_set:Nx \l__hentaigana_key_tl { \str_lowercase:n {#1} }
+    \regex_replace_once:nnN { \A shi- } { si- } \l__hentaigana_key_tl
+    \regex_replace_once:nnN { \A chi- } { ti- } \l__hentaigana_key_tl
+    \regex_replace_once:nnN { \A tsu- } { tu- } \l__hentaigana_key_tl
+    \regex_replace_once:nnN { \A fu- }  { hu- } \l__hentaigana_key_tl
+    \tl_set:Nx \l__hentaigana_key_tl { \tl_to_str:V \l__hentaigana_key_tl }
+  }
+\cs_generate_variant:Nn \tl_to_str:n { V }
+
+\cs_new_protected:Npn \__hentaigana_get:NnT #1#2#3
+  {
+    \__hentaigana_key:n {#2}
+    \prop_get:NVNTF #1 \l__hentaigana_key_tl \l__hentaigana_value_tl
+      {#3}
+      { \msg_error:nnn { hentaigana } { unknown } {#2} }
+  }
+\cs_generate_variant:Nn \prop_get:NnNTF { NV }
+
+% LuaTeX-ja and xeCJK would otherwise switch to the Japanese text font.
+\cs_new_protected:Npn \__hentaigana_char:n #1
+  {
+    \group_begin:
+      \cs_if_exist_use:N \makexeCJKinactive
+      \hentaiganafont
+      \cs_if_exist:NTF \ltjalchar
+        { \ltjalchar "#1 \scan_stop: }
+        { \tex_char:D "#1 \scan_stop: }
+    \group_end:
+  }
+\cs_generate_variant:Nn \__hentaigana_char:n { V }
+
+\NewDocumentCommand \hentaigana { m }
+  {
+    \mode_leave_vertical:
+    \__hentaigana_get:NnT \g__hentaigana_code_prop {#1}
+      { \__hentaigana_char:V \l__hentaigana_value_tl }
+  }
+\NewDocumentCommand \hentaiganakanji { m }
+  {
+    \__hentaigana_get:NnT \g__hentaigana_kanji_prop {#1}
+      { \tl_use:N \l__hentaigana_value_tl }
+  }
+\NewDocumentCommand \hentaiganasound { m }
+  {
+    \__hentaigana_get:NnT \g__hentaigana_sound_prop {#1}
+      { \tl_use:N \l__hentaigana_value_tl }
+  }
+\NewDocumentCommand \hentaiganakana { m }
+  {
+    \__hentaigana_get:NnT \g__hentaigana_kana_prop {#1}
+      { \tl_use:N \l__hentaigana_value_tl }
+  }
+\NewDocumentCommand \hentaiganacode { m }
+  {
+    \__hentaigana_get:NnT \g__hentaigana_code_prop {#1}
+      { U+ \tl_use:N \l__hentaigana_value_tl }
+  }
+% #1: code that uses ##1 as the name of each sign, in Unicode order.
+\NewDocumentCommand \hentaiganaforeach { +m }
+  { \seq_map_inline:Nn \g__hentaigana_keys_seq {#1} }
+\endinput

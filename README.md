@@ -20,6 +20,7 @@ Old kana, eras, calendars, village names and family register terms, ready to dro
 | `data/koseki.ttl` | Characters, terms and eras as linked data (SKOS) | |
 | `anki/hentaigana-286.apkg` | Anki deck: learn the 286 hentaigana, font included | 286 |
 | `anki/koseki-terms.apkg` | Anki deck: register terms and old kanji | 56 |
+| `latex/hentaigana/` | LaTeX package: type any hentaigana by name, font included | 286 |
 
 ## Convert an old date in one line
 
@@ -45,7 +46,8 @@ Prefer a web page? The same data runs the [Japanese date converter](https://kose
 - Everything is under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/), credit "Koseki Megane", except:
 - `data/calendar.csv`: [LGPL 2.1](https://www.gnu.org/licenses/old-licenses/lgpl-2.1.html), adapted from [Time4J](https://github.com/MenoData/Time4J).
 - `data/former-municipalities.csv`: [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/), adapted from the [Geoshape municipality dataset](https://geoshape.ex.nii.ac.jp/city/) by CODH.
-- The font inside the hentaigana deck, Noto Serif Hentaigana: SIL Open Font License, see `licenses/`.
+- `latex/hentaigana/`: LaTeX Project Public License 1.3c or later.
+- The font in the hentaigana deck and in the LaTeX package, Noto Serif Hentaigana: SIL Open Font License, see `licenses/`.
 
 To cite the first version: [doi.org/10.5281/zenodo.25839600](https://doi.org/10.5281/zenodo.25839600).
 

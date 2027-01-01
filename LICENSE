@@ -1,0 +1,12 @@
+Open data for reading old Japanese records, by Koseki Megane (https://kosekimegane.com/en)
+
+Creative Commons Attribution 4.0 International
+https://creativecommons.org/licenses/by/4.0/legalcode
+
+Exceptions:
+- data/calendar.csv: GNU Lesser General Public License 2.1, adapted from Time4J
+  https://www.gnu.org/licenses/old-licenses/lgpl-2.1.html
+- data/former-municipalities.csv: Creative Commons Attribution-ShareAlike 4.0 International,
+  adapted from the Geoshape municipality dataset by CODH
+  https://creativecommons.org/licenses/by-sa/4.0/legalcode
+- Noto Serif Hentaigana, inside anki/hentaigana-286.apkg: SIL Open Font License 1.1, see licenses/

@@ -1,0 +1,13 @@
+cff-version: 1.2.0
+message: "If you use this data, please cite it as below."
+type: dataset
+title: "Open data for reading old Japanese family registers (koseki)"
+authors:
+  - name: "Koseki Megane"
+version: 1.2.0
+license: CC-BY-4.0
+url: "https://kosekimegane.com/en/data"
+identifiers:
+  - type: doi
+    value: 10.5281/zenodo.25839600
+    description: "First version"

@@ -1,0 +1,2730 @@
+@prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix skos: <http://www.w3.org/2004/02/skos/core#> .
+@prefix dcterms: <http://purl.org/dc/terms/> .
+@prefix schema: <https://schema.org/> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+@prefix wd: <http://www.wikidata.org/entity/> .
+@prefix km: <https://kosekimegane.com/data#> .
+
+<https://kosekimegane.com/data> a skos:ConceptScheme, schema:Dataset ;
+  dcterms:title "古い戸籍を読むためのデータ"@ja, "Open data for reading old Japanese family registers"@en ;
+  dcterms:creator "戸籍めがね" ;
+  dcterms:license <https://creativecommons.org/licenses/by/4.0/> ;
+  dcterms:issued "2026-12-31"^^xsd:date ;
+  schema:version "1.2.0" .
+
+km:koseki a skos:Concept ;
+  skos:prefLabel "戸籍"@ja ;
+  skos:altLabel "こせき"@ja-Hira ;
+  skos:definition "家族の出生、結婚、死亡などを記録する、日本の公の記録"@ja, "Japanese family register"@en ;
+  skos:exactMatch wd:Q2004750 ;
+  rdfs:seeAlso <https://kosekimegane.com/guide-tohon> ;
+  skos:inScheme <https://kosekimegane.com/data> .
+km:jinshin-koseki a skos:Concept ;
+  skos:prefLabel "壬申戸籍"@ja ;
+  skos:altLabel "じんしんこせき"@ja-Hira ;
+  skos:definition "明治5年に作られた、全国で最初の戸籍。今は見られない"@ja, "First nationwide register, 1872. Closed to the public"@en ;
+  skos:exactMatch wd:Q11429522 ;
+  rdfs:seeAlso <https://kosekimegane.com/guide-yoshiki> ;
+  skos:inScheme <https://kosekimegane.com/data> .
+km:kaisei-gen-koseki a skos:Concept ;
+  skos:prefLabel "改製原戸籍"@ja ;
+  skos:altLabel "かいせいげんこせき"@ja-Hira ;
+  skos:definition "新しい形に書き写す前の、古い戸籍"@ja, "Old version of a register, copied into a new format by law"@en ;
+  rdfs:seeAlso <https://kosekimegane.com/guide-kaisei> ;
+  skos:inScheme <https://kosekimegane.com/data> .
+km:koseki-no-fuhyo a skos:Concept ;
+  skos:prefLabel "戸籍の附票"@ja ;
+  skos:altLabel "こせきのふひょう"@ja-Hira ;
+  skos:definition "その戸籍に入っている間の、住所の記録"@ja, "Record of addresses kept with a register"@en ;
+  skos:exactMatch wd:Q11496594 ;
+  rdfs:seeAlso <https://kosekimegane.com/guide-fuhyo> ;
+  skos:inScheme <https://kosekimegane.com/data> .
+km:juminhyo a skos:Concept ;
+  skos:prefLabel "住民票"@ja ;
+  skos:altLabel "じゅうみんひょう"@ja-Hira ;
+  skos:definition "今の住所などの記録。住んでいる市区町村が作る"@ja, "Residence record, kept by the town where a person lives"@en ;
+  skos:exactMatch wd:Q6322322 ;
+  rdfs:seeAlso <https://kosekimegane.com/guide-fuhyo> ;
+  skos:inScheme <https://kosekimegane.com/data> .
+km:honseki a skos:Concept ;
+  skos:prefLabel "本籍"@ja ;
+  skos:altLabel "ほんせき"@ja-Hira ;
+  skos:definition "戸籍が置かれている場所"@ja, "Registered domicile: the place where the register is kept"@en ;
+  skos:exactMatch wd:Q96401459 ;
+  rdfs:seeAlso <https://kosekimegane.com/guide-honseki> ;
+  skos:inScheme <https://kosekimegane.com/data> .
+km:koshu a skos:Concept ;
+  skos:prefLabel "戸主"@ja ;
+  skos:altLabel "こしゅ"@ja-Hira ;
+  skos:definition "昔の戸籍で、家の代表だった人"@ja, "Head of household in the old registers"@en ;
+  rdfs:seeAlso <https://kosekimegane.com/guide-tsuzukigara> ;
+  skos:inScheme <https://kosekimegane.com/data> .
+km:zen-koshu a skos:Concept ;
+  skos:prefLabel "前戸主"@ja ;
+  skos:altLabel "ぜんこしゅ"@ja-Hira ;
+  skos:definition "前の戸主"@ja, "Previous head of household"@en ;
+  rdfs:seeAlso <https://kosekimegane.com/guide-kaisei> ;
+  skos:inScheme <https://kosekimegane.com/data> .
+km:katoku-sozoku a skos:Concept ;
+  skos:prefLabel "家督相続"@ja ;
+  skos:altLabel "かとくそうぞく"@ja-Hira ;
+  skos:definition "昔の決まりで、次の戸主になること"@ja, "Becoming the new head of household under the old law"@en ;
+  skos:relatedMatch wd:Q1149315 ;
+  rdfs:seeAlso <https://kosekimegane.com/guide-katoku> ;
+  skos:inScheme <https://kosekimegane.com/data> .
+km:shussho a skos:Concept ;
+  skos:prefLabel "出生"@ja ;
+  skos:altLabel "しゅっしょう"@ja-Hira ;
+  skos:definition "生まれること"@ja, "Birth"@en ;
+  rdfs:seeAlso <https://kosekimegane.com/guide-yomenai> ;
+  skos:inScheme <https://kosekimegane.com/data> .
+km:konin a skos:Concept ;
+  skos:prefLabel "婚姻"@ja ;
+  skos:altLabel "こんいん"@ja-Hira ;
+  skos:definition "結婚"@ja, "Marriage"@en ;
+  skos:exactMatch wd:Q8445 ;
+  rdfs:seeAlso <https://kosekimegane.com/guide-yomenai> ;
+  skos:inScheme <https://kosekimegane.com/data> .
+km:rikon a skos:Concept ;
+  skos:prefLabel "離婚"@ja ;
+  skos:altLabel "りこん"@ja-Hira ;
+  skos:definition "結婚をやめること"@ja, "Divorce"@en ;
+  skos:exactMatch wd:Q93190 ;
+  rdfs:seeAlso <https://kosekimegane.com/guide-batsu> ;
+  skos:inScheme <https://kosekimegane.com/data> .
+km:shibo a skos:Concept ;
+  skos:prefLabel "死亡"@ja ;
+  skos:altLabel "しぼう"@ja-Hira ;
+  skos:definition "亡くなること"@ja, "Death"@en ;
+  rdfs:seeAlso <https://kosekimegane.com/guide-yomenai> ;
+  skos:inScheme <https://kosekimegane.com/data> .
+km:yoshi-engumi a skos:Concept ;
+  skos:prefLabel "養子縁組"@ja ;
+  skos:altLabel "ようしえんぐみ"@ja-Hira ;
+  skos:definition "血のつながりに関係なく、親子になること"@ja, "Adoption"@en ;
+  skos:exactMatch wd:Q180472 ;
+  rdfs:seeAlso <https://kosekimegane.com/guide-batsu> ;
+  skos:inScheme <https://kosekimegane.com/data> .
+km:bunke a skos:Concept ;
+  skos:prefLabel "分家"@ja ;
+  skos:altLabel "ぶんけ"@ja-Hira ;
+  skos:definition "家を出て、新しい家を作ること"@ja, "Starting a separate household"@en ;
+  skos:relatedMatch wd:Q4997736 ;
+  rdfs:seeAlso <https://kosekimegane.com/guide-batsu> ;
+  skos:inScheme <https://kosekimegane.com/data> .
+km:nyuseki a skos:Concept ;
+  skos:prefLabel "入籍"@ja ;
+  skos:altLabel "にゅうせき"@ja-Hira ;
+  skos:definition "その戸籍に入ること"@ja, "Being entered in a register"@en ;
+  rdfs:seeAlso <https://kosekimegane.com/guide-batsu> ;
+  skos:inScheme <https://kosekimegane.com/data> .
+km:joseki a skos:Concept ;
+  skos:prefLabel "除籍"@ja ;
+  skos:altLabel "じょせき"@ja-Hira ;
+  skos:definition "その戸籍から抜けること"@ja, "Being removed from a register"@en ;
+  rdfs:seeAlso <https://kosekimegane.com/guide-batsu> ;
+  skos:inScheme <https://kosekimegane.com/data> .
+km:fukuseki a skos:Concept ;
+  skos:prefLabel "復籍"@ja ;
+  skos:altLabel "ふくせき"@ja-Hira ;
+  skos:definition "元の戸籍に戻ること"@ja, "Returning to a former register"@en ;
+  rdfs:seeAlso <https://kosekimegane.com/guide-batsu> ;
+  skos:inScheme <https://kosekimegane.com/data> .
+km:tenseki a skos:Concept ;
+  skos:prefLabel "轉籍"@ja ;
+  skos:altLabel "てんせき"@ja-Hira ;
+  skos:definition "本籍をほかの場所へ移すこと。今の字は「転籍」"@ja, "Moving the registered domicile"@en ;
+  rdfs:seeAlso <https://kosekimegane.com/guide-yomenai> ;
+  skos:inScheme <https://kosekimegane.com/data> .
+km:todokede a skos:Concept ;
+  skos:prefLabel "届出"@ja ;
+  skos:altLabel "とどけで"@ja-Hira ;
+  skos:definition "家族などが役所に知らせること"@ja, "Report made to the office by the family"@en ;
+  rdfs:seeAlso <https://kosekimegane.com/guide-yomenai> ;
+  skos:inScheme <https://kosekimegane.com/data> .
+km:uketsuke a skos:Concept ;
+  skos:prefLabel "受附"@ja ;
+  skos:altLabel "うけつけ"@ja-Hira ;
+  skos:definition "役所が受け取ること"@ja, "Receipt by the office"@en ;
+  rdfs:seeAlso <https://kosekimegane.com/guide-yomenai> ;
+  skos:inScheme <https://kosekimegane.com/data> .
+km:chonan a skos:Concept ;
+  skos:prefLabel "長男"@ja ;
+  skos:altLabel "ちょうなん"@ja-Hira ;
+  skos:definition "その父母の、一番目の男の子"@ja, "Eldest son"@en ;
+  rdfs:seeAlso <https://kosekimegane.com/guide-tsuzukigara> ;
+  skos:inScheme <https://kosekimegane.com/data> .
+km:chojo a skos:Concept ;
+  skos:prefLabel "長女"@ja ;
+  skos:altLabel "ちょうじょ"@ja-Hira ;
+  skos:definition "その父母の、一番目の女の子"@ja, "Eldest daughter"@en ;
+  rdfs:seeAlso <https://kosekimegane.com/guide-tsuzukigara> ;
+  skos:inScheme <https://kosekimegane.com/data> .
+km:jinan a skos:Concept ;
+  skos:prefLabel "二男"@ja ;
+  skos:altLabel "じなん"@ja-Hira ;
+  skos:definition "その父母の、二番目の男の子"@ja, "Second son"@en ;
+  rdfs:seeAlso <https://kosekimegane.com/guide-tsuzukigara> ;
+  skos:inScheme <https://kosekimegane.com/data> .
+km:jijo a skos:Concept ;
+  skos:prefLabel "二女"@ja ;
+  skos:altLabel "じじょ"@ja-Hira ;
+  skos:definition "その父母の、二番目の女の子"@ja, "Second daughter"@en ;
+  rdfs:seeAlso <https://kosekimegane.com/guide-tsuzukigara> ;
+  skos:inScheme <https://kosekimegane.com/data> .
+km:yome a skos:Concept ;
+  skos:prefLabel "婦"@ja ;
+  skos:altLabel "よめ"@ja-Hira ;
+  skos:definition "息子などの妻"@ja, "Son’s wife"@en ;
+  rdfs:seeAlso <https://kosekimegane.com/guide-tsuzukigara> ;
+  skos:inScheme <https://kosekimegane.com/data> .
+km:mago a skos:Concept ;
+  skos:prefLabel "孫"@ja ;
+  skos:altLabel "まご"@ja-Hira ;
+  skos:definition "子の子"@ja, "Grandchild"@en ;
+  rdfs:seeAlso <https://kosekimegane.com/guide-tsuzukigara> ;
+  skos:inScheme <https://kosekimegane.com/data> .
+km:himago a skos:Concept ;
+  skos:prefLabel "曾孫"@ja ;
+  skos:altLabel "ひまご"@ja-Hira ;
+  skos:definition "孫の子"@ja, "Great-grandchild"@en ;
+  rdfs:seeAlso <https://kosekimegane.com/guide-tsuzukigara> ;
+  skos:inScheme <https://kosekimegane.com/data> .
+km:oi a skos:Concept ;
+  skos:prefLabel "甥"@ja ;
+  skos:altLabel "おい"@ja-Hira ;
+  skos:definition "きょうだいの息子"@ja, "Nephew"@en ;
+  rdfs:seeAlso <https://kosekimegane.com/guide-tsuzukigara> ;
+  skos:inScheme <https://kosekimegane.com/data> .
+km:mei a skos:Concept ;
+  skos:prefLabel "姪"@ja ;
+  skos:altLabel "めい"@ja-Hira ;
+  skos:definition "きょうだいの娘"@ja, "Niece"@en ;
+  rdfs:seeAlso <https://kosekimegane.com/guide-tsuzukigara> ;
+  skos:inScheme <https://kosekimegane.com/data> .
+km:oji-elder a skos:Concept ;
+  skos:prefLabel "伯父"@ja ;
+  skos:altLabel "おじ"@ja-Hira ;
+  skos:definition "父や母の兄"@ja, "Uncle, elder brother of a parent"@en ;
+  rdfs:seeAlso <https://kosekimegane.com/guide-tsuzukigara> ;
+  skos:inScheme <https://kosekimegane.com/data> .
+km:oji-younger a skos:Concept ;
+  skos:prefLabel "叔父"@ja ;
+  skos:altLabel "おじ"@ja-Hira ;
+  skos:definition "父や母の弟"@ja, "Uncle, younger brother of a parent"@en ;
+  rdfs:seeAlso <https://kosekimegane.com/guide-tsuzukigara> ;
+  skos:inScheme <https://kosekimegane.com/data> .
+km:oba-elder a skos:Concept ;
+  skos:prefLabel "伯母"@ja ;
+  skos:altLabel "おば"@ja-Hira ;
+  skos:definition "父や母の姉"@ja, "Aunt, elder sister of a parent"@en ;
+  rdfs:seeAlso <https://kosekimegane.com/guide-tsuzukigara> ;
+  skos:inScheme <https://kosekimegane.com/data> .
+km:oba-younger a skos:Concept ;
+  skos:prefLabel "叔母"@ja ;
+  skos:altLabel "おば"@ja-Hira ;
+  skos:definition "父や母の妹"@ja, "Aunt, younger sister of a parent"@en ;
+  rdfs:seeAlso <https://kosekimegane.com/guide-tsuzukigara> ;
+  skos:inScheme <https://kosekimegane.com/data> .
+km:yoshi a skos:Concept ;
+  skos:prefLabel "養子"@ja ;
+  skos:altLabel "ようし"@ja-Hira ;
+  skos:definition "養子縁組をした子"@ja, "Adopted son or child"@en ;
+  rdfs:seeAlso <https://kosekimegane.com/guide-tsuzukigara> ;
+  skos:inScheme <https://kosekimegane.com/data> .
+km:muko-yoshi a skos:Concept ;
+  skos:prefLabel "婿養子"@ja ;
+  skos:altLabel "むこようし"@ja-Hira ;
+  skos:definition "娘と結婚して、養子になった人"@ja, "Son-in-law adopted into his wife’s family"@en ;
+  skos:exactMatch wd:Q6933584 ;
+  rdfs:seeAlso <https://kosekimegane.com/guide-tsuzukigara> ;
+  skos:inScheme <https://kosekimegane.com/data> .
+km:nyufu a skos:Concept ;
+  skos:prefLabel "入夫"@ja ;
+  skos:altLabel "にゅうふ"@ja-Hira ;
+  skos:definition "女の戸主の家に、結婚して入った夫"@ja, "Husband who joined the household of a woman who was its head"@en ;
+  rdfs:seeAlso <https://kosekimegane.com/guide-tsuzukigara> ;
+  skos:inScheme <https://kosekimegane.com/data> .
+km:hentaigana a skos:Concept ;
+  skos:prefLabel "変体仮名"@ja ;
+  skos:altLabel "へんたいがな"@ja-Hira ;
+  skos:definition "今は使わない形の、昔のひらがな"@ja, "Old forms of hiragana, no longer in use"@en ;
+  skos:exactMatch wd:Q607460 ;
+  rdfs:seeAlso <https://kosekimegane.com/guide-moji> ;
+  skos:inScheme <https://kosekimegane.com/data> .
+km:era-tenpo a skos:Concept ;
+  skos:prefLabel "天保"@ja, "Tenpō"@en ;
+  skos:altLabel "てんぽう"@ja-Hira ;
+  skos:exactMatch wd:Q1369045 ;
+  km:yearOffset 1829 ;
+  skos:inScheme <https://kosekimegane.com/data> .
+km:era-koka a skos:Concept ;
+  skos:prefLabel "弘化"@ja, "Kōka"@en ;
+  skos:altLabel "こうか"@ja-Hira ;
+  skos:exactMatch wd:Q1325317 ;
+  km:yearOffset 1843 ;
+  skos:inScheme <https://kosekimegane.com/data> .
+km:era-kaei a skos:Concept ;
+  skos:prefLabel "嘉永"@ja, "Kaei"@en ;
+  skos:altLabel "かえい"@ja-Hira ;
+  skos:exactMatch wd:Q1146125 ;
+  km:yearOffset 1847 ;
+  skos:inScheme <https://kosekimegane.com/data> .
+km:era-ansei a skos:Concept ;
+  skos:prefLabel "安政"@ja, "Ansei"@en ;
+  skos:altLabel "あんせい"@ja-Hira ;
+  skos:exactMatch wd:Q1327259 ;
+  km:yearOffset 1853 ;
+  skos:inScheme <https://kosekimegane.com/data> .
+km:era-manen a skos:Concept ;
+  skos:prefLabel "万延"@ja, "Man’en"@en ;
+  skos:altLabel "まんえん"@ja-Hira ;
+  skos:exactMatch wd:Q1193862 ;
+  km:yearOffset 1859 ;
+  skos:inScheme <https://kosekimegane.com/data> .
+km:era-bunkyu a skos:Concept ;
+  skos:prefLabel "文久"@ja, "Bunkyū"@en ;
+  skos:altLabel "ぶんきゅう"@ja-Hira ;
+  skos:exactMatch wd:Q730266 ;
+  km:yearOffset 1860 ;
+  skos:inScheme <https://kosekimegane.com/data> .
+km:era-genji a skos:Concept ;
+  skos:prefLabel "元治"@ja, "Genji"@en ;
+  skos:altLabel "げんじ"@ja-Hira ;
+  skos:exactMatch wd:Q1325419 ;
+  km:yearOffset 1863 ;
+  skos:inScheme <https://kosekimegane.com/data> .
+km:era-keio a skos:Concept ;
+  skos:prefLabel "慶応"@ja, "Keiō"@en ;
+  skos:altLabel "けいおう"@ja-Hira ;
+  skos:exactMatch wd:Q776775 ;
+  km:yearOffset 1864 ;
+  skos:inScheme <https://kosekimegane.com/data> .
+km:era-meiji a skos:Concept ;
+  skos:prefLabel "明治"@ja, "Meiji"@en ;
+  skos:altLabel "めいじ"@ja-Hira ;
+  skos:exactMatch wd:Q3125096 ;
+  km:yearOffset 1867 ;
+  skos:inScheme <https://kosekimegane.com/data> .
+km:era-taisho a skos:Concept ;
+  skos:prefLabel "大正"@ja, "Taishō"@en ;
+  skos:altLabel "たいしょう"@ja-Hira ;
+  skos:exactMatch wd:Q329174 ;
+  km:yearOffset 1911 ;
+  skos:inScheme <https://kosekimegane.com/data> .
+km:era-showa a skos:Concept ;
+  skos:prefLabel "昭和"@ja, "Shōwa"@en ;
+  skos:altLabel "しょうわ"@ja-Hira ;
+  skos:exactMatch wd:Q327567 ;
+  km:yearOffset 1925 ;
+  skos:inScheme <https://kosekimegane.com/data> .
+km:era-heisei a skos:Concept ;
+  skos:prefLabel "平成"@ja, "Heisei"@en ;
+  skos:altLabel "へいせい"@ja-Hira ;
+  skos:exactMatch wd:Q234510 ;
+  km:yearOffset 1988 ;
+  skos:inScheme <https://kosekimegane.com/data> .
+km:era-reiwa a skos:Concept ;
+  skos:prefLabel "令和"@ja, "Reiwa"@en ;
+  skos:altLabel "れいわ"@ja-Hira ;
+  skos:exactMatch wd:Q62609017 ;
+  km:yearOffset 2018 ;
+  skos:inScheme <https://kosekimegane.com/data> .
+km:U58F9-numeral a skos:Concept ;
+  skos:notation "壹" ;
+  skos:prefLabel "壹"@ja ;
+  km:kind "numeral" ;
+  km:modernForm "1" ;
+  skos:inScheme <https://kosekimegane.com/data> .
+km:U8CB3-numeral a skos:Concept ;
+  skos:notation "貳" ;
+  skos:prefLabel "貳"@ja ;
+  km:kind "numeral" ;
+  km:modernForm "2" ;
+  skos:inScheme <https://kosekimegane.com/data> .
+km:U53C3-numeral a skos:Concept ;
+  skos:notation "參" ;
+  skos:prefLabel "參"@ja ;
+  km:kind "numeral" ;
+  km:modernForm "3" ;
+  skos:inScheme <https://kosekimegane.com/data> .
+km:U62FE-numeral a skos:Concept ;
+  skos:notation "拾" ;
+  skos:prefLabel "拾"@ja ;
+  km:kind "numeral" ;
+  km:modernForm "10" ;
+  skos:inScheme <https://kosekimegane.com/data> .
+km:U5EFF-numeral a skos:Concept ;
+  skos:notation "廿" ;
+  skos:prefLabel "廿"@ja ;
+  km:kind "numeral" ;
+  km:modernForm "20" ;
+  skos:inScheme <https://kosekimegane.com/data> .
+km:U5345-numeral a skos:Concept ;
+  skos:notation "卅" ;
+  skos:prefLabel "卅"@ja ;
+  km:kind "numeral" ;
+  km:modernForm "30" ;
+  skos:inScheme <https://kosekimegane.com/data> .
+km:U9F4B-kanji a skos:Concept ;
+  skos:notation "齋" ;
+  skos:prefLabel "齋"@ja ;
+  km:kind "kanji" ;
+  km:modernForm "斎" ;
+  skos:inScheme <https://kosekimegane.com/data> .
+km:U908A-kanji a skos:Concept ;
+  skos:notation "邊" ;
+  skos:prefLabel "邊"@ja ;
+  km:kind "kanji" ;
+  km:modernForm "辺" ;
+  skos:inScheme <https://kosekimegane.com/data> .
+km:U9AD9-kanji a skos:Concept ;
+  skos:notation "髙" ;
+  skos:prefLabel "髙"@ja ;
+  km:kind "kanji" ;
+  km:modernForm "高" ;
+  skos:inScheme <https://kosekimegane.com/data> .
+km:U885E-kanji a skos:Concept ;
+  skos:notation "衞" ;
+  skos:prefLabel "衞"@ja ;
+  km:kind "kanji" ;
+  km:modernForm "衛" ;
+  skos:inScheme <https://kosekimegane.com/data> .
+km:U69AE-kanji a skos:Concept ;
+  skos:notation "榮" ;
+  skos:prefLabel "榮"@ja ;
+  km:kind "kanji" ;
+  km:modernForm "栄" ;
+  skos:inScheme <https://kosekimegane.com/data> .
+km:U85CF-kanji a skos:Concept ;
+  skos:notation "藏" ;
+  skos:prefLabel "藏"@ja ;
+  km:kind "kanji" ;
+  km:modernForm "蔵" ;
+  skos:inScheme <https://kosekimegane.com/data> .
+km:U7E23-kanji a skos:Concept ;
+  skos:notation "縣" ;
+  skos:prefLabel "縣"@ja ;
+  km:kind "kanji" ;
+  km:modernForm "県" ;
+  skos:inScheme <https://kosekimegane.com/data> .
+km:U7E8C-kanji a skos:Concept ;
+  skos:notation "續" ;
+  skos:prefLabel "續"@ja ;
+  km:kind "kanji" ;
+  km:modernForm "続" ;
+  skos:inScheme <https://kosekimegane.com/data> .
+km:U5C46-kanji a skos:Concept ;
+  skos:notation "屆" ;
+  skos:prefLabel "屆"@ja ;
+  km:kind "kanji" ;
+  km:modernForm "届" ;
+  skos:inScheme <https://kosekimegane.com/data> .
+km:U6236-kanji a skos:Concept ;
+  skos:notation "戶" ;
+  skos:prefLabel "戶"@ja ;
+  km:kind "kanji" ;
+  km:modernForm "戸" ;
+  skos:inScheme <https://kosekimegane.com/data> .
+km:U8207-kanji a skos:Concept ;
+  skos:notation "與" ;
+  skos:prefLabel "與"@ja ;
+  km:kind "kanji" ;
+  km:modernForm "与" ;
+  skos:inScheme <https://kosekimegane.com/data> .
+km:U7232-kanji a skos:Concept ;
+  skos:notation "爲" ;
+  skos:prefLabel "爲"@ja ;
+  km:kind "kanji" ;
+  km:modernForm "為" ;
+  skos:inScheme <https://kosekimegane.com/data> .
+km:U5B89-kana a skos:Concept ;
+  skos:notation "安" ;
+  skos:prefLabel "安"@ja ;
+  km:kind "kana" ;
+  km:modernForm "あ" ;
+  skos:inScheme <https://kosekimegane.com/data> .
+km:U4EE5-kana a skos:Concept ;
+  skos:notation "以" ;
+  skos:prefLabel "以"@ja ;
+  km:kind "kana" ;
+  km:modernForm "い" ;
+  skos:inScheme <https://kosekimegane.com/data> .
+km:U5B87-kana a skos:Concept ;
+  skos:notation "宇" ;
+  skos:prefLabel "宇"@ja ;
+  km:kind "kana" ;
+  km:modernForm "う" ;
+  skos:inScheme <https://kosekimegane.com/data> .
+km:U8863-kana a skos:Concept ;
+  skos:notation "衣" ;
+  skos:prefLabel "衣"@ja ;
+  km:kind "kana" ;
+  km:modernForm "え" ;
+  skos:inScheme <https://kosekimegane.com/data> .
+km:U65BC-kana a skos:Concept ;
+  skos:notation "於" ;
+  skos:prefLabel "於"@ja ;
+  km:kind "kana" ;
+  km:modernForm "お" ;
+  skos:inScheme <https://kosekimegane.com/data> .
+km:U52A0-kana a skos:Concept ;
+  skos:notation "加" ;
+  skos:prefLabel "加"@ja ;
+  km:kind "kana" ;
+  km:modernForm "か" ;
+  skos:inScheme <https://kosekimegane.com/data> .
+km:U5E7E-kana a skos:Concept ;
+  skos:notation "幾" ;
+  skos:prefLabel "幾"@ja ;
+  km:kind "kana" ;
+  km:modernForm "き" ;
+  skos:inScheme <https://kosekimegane.com/data> .
+km:U4E45-kana a skos:Concept ;
+  skos:notation "久" ;
+  skos:prefLabel "久"@ja ;
+  km:kind "kana" ;
+  km:modernForm "く" ;
+  skos:inScheme <https://kosekimegane.com/data> .
+km:U8A08-kana a skos:Concept ;
+  skos:notation "計" ;
+  skos:prefLabel "計"@ja ;
+  km:kind "kana" ;
+  km:modernForm "け" ;
+  skos:inScheme <https://kosekimegane.com/data> .
+km:U5DF1-kana a skos:Concept ;
+  skos:notation "己" ;
+  skos:prefLabel "己"@ja ;
+  km:kind "kana" ;
+  km:modernForm "こ" ;
+  skos:inScheme <https://kosekimegane.com/data> .
+km:U5DE6-kana a skos:Concept ;
+  skos:notation "左" ;
+  skos:prefLabel "左"@ja ;
+  km:kind "kana" ;
+  km:modernForm "さ" ;
+  skos:inScheme <https://kosekimegane.com/data> .
+km:U4E4B-kana a skos:Concept ;
+  skos:notation "之" ;
+  skos:prefLabel "之"@ja ;
+  km:kind "kana" ;
+  km:modernForm "し" ;
+  skos:inScheme <https://kosekimegane.com/data> .
+km:U5BF8-kana a skos:Concept ;
+  skos:notation "寸" ;
+  skos:prefLabel "寸"@ja ;
+  km:kind "kana" ;
+  km:modernForm "す" ;
+  skos:inScheme <https://kosekimegane.com/data> .
+km:U4E16-kana a skos:Concept ;
+  skos:notation "世" ;
+  skos:prefLabel "世"@ja ;
+  km:kind "kana" ;
+  km:modernForm "せ" ;
+  skos:inScheme <https://kosekimegane.com/data> .
+km:U66FE-kana a skos:Concept ;
+  skos:notation "曾" ;
+  skos:prefLabel "曾"@ja ;
+  km:kind "kana" ;
+  km:modernForm "そ" ;
+  skos:inScheme <https://kosekimegane.com/data> .
+km:U592A-kana a skos:Concept ;
+  skos:notation "太" ;
+  skos:prefLabel "太"@ja ;
+  km:kind "kana" ;
+  km:modernForm "た" ;
+  skos:inScheme <https://kosekimegane.com/data> .
+km:U77E5-kana a skos:Concept ;
+  skos:notation "知" ;
+  skos:prefLabel "知"@ja ;
+  km:kind "kana" ;
+  km:modernForm "ち" ;
+  skos:inScheme <https://kosekimegane.com/data> .
+km:U5DDD-kana a skos:Concept ;
+  skos:notation "川" ;
+  skos:prefLabel "川"@ja ;
+  km:kind "kana" ;
+  km:modernForm "つ" ;
+  skos:inScheme <https://kosekimegane.com/data> .
+km:U5929-kana a skos:Concept ;
+  skos:notation "天" ;
+  skos:prefLabel "天"@ja ;
+  km:kind "kana" ;
+  km:modernForm "て" ;
+  skos:inScheme <https://kosekimegane.com/data> .
+km:U6B62-kana a skos:Concept ;
+  skos:notation "止" ;
+  skos:prefLabel "止"@ja ;
+  km:kind "kana" ;
+  km:modernForm "と" ;
+  skos:inScheme <https://kosekimegane.com/data> .
+km:U5948-kana a skos:Concept ;
+  skos:notation "奈" ;
+  skos:prefLabel "奈"@ja ;
+  km:kind "kana" ;
+  km:modernForm "な" ;
+  skos:inScheme <https://kosekimegane.com/data> .
+km:U4EC1-kana a skos:Concept ;
+  skos:notation "仁" ;
+  skos:prefLabel "仁"@ja ;
+  km:kind "kana" ;
+  km:modernForm "に" ;
+  skos:inScheme <https://kosekimegane.com/data> .
+km:U5974-kana a skos:Concept ;
+  skos:notation "奴" ;
+  skos:prefLabel "奴"@ja ;
+  km:kind "kana" ;
+  km:modernForm "ぬ" ;
+  skos:inScheme <https://kosekimegane.com/data> .
+km:U4E43-kana a skos:Concept ;
+  skos:notation "乃" ;
+  skos:prefLabel "乃"@ja ;
+  km:kind "kana" ;
+  km:modernForm "の" ;
+  skos:inScheme <https://kosekimegane.com/data> .
+km:U8005-kana a skos:Concept ;
+  skos:notation "者" ;
+  skos:prefLabel "者"@ja ;
+  km:kind "kana" ;
+  km:modernForm "は" ;
+  skos:inScheme <https://kosekimegane.com/data> .
+km:U6BD4-kana a skos:Concept ;
+  skos:notation "比" ;
+  skos:prefLabel "比"@ja ;
+  km:kind "kana" ;
+  km:modernForm "ひ" ;
+  skos:inScheme <https://kosekimegane.com/data> .
+km:U4E0D-kana a skos:Concept ;
+  skos:notation "不" ;
+  skos:prefLabel "不"@ja ;
+  km:kind "kana" ;
+  km:modernForm "ふ" ;
+  skos:inScheme <https://kosekimegane.com/data> .
+km:U90E8-kana a skos:Concept ;
+  skos:notation "部" ;
+  skos:prefLabel "部"@ja ;
+  km:kind "kana" ;
+  km:modernForm "へ" ;
+  skos:inScheme <https://kosekimegane.com/data> .
+km:U4FDD-kana a skos:Concept ;
+  skos:notation "保" ;
+  skos:prefLabel "保"@ja ;
+  km:kind "kana" ;
+  km:modernForm "ほ" ;
+  skos:inScheme <https://kosekimegane.com/data> .
+km:U672B-kana a skos:Concept ;
+  skos:notation "末" ;
+  skos:prefLabel "末"@ja ;
+  km:kind "kana" ;
+  km:modernForm "ま" ;
+  skos:inScheme <https://kosekimegane.com/data> .
+km:U7F8E-kana a skos:Concept ;
+  skos:notation "美" ;
+  skos:prefLabel "美"@ja ;
+  km:kind "kana" ;
+  km:modernForm "み" ;
+  skos:inScheme <https://kosekimegane.com/data> .
+km:U6B66-kana a skos:Concept ;
+  skos:notation "武" ;
+  skos:prefLabel "武"@ja ;
+  km:kind "kana" ;
+  km:modernForm "む" ;
+  skos:inScheme <https://kosekimegane.com/data> .
+km:U5973-kana a skos:Concept ;
+  skos:notation "女" ;
+  skos:prefLabel "女"@ja ;
+  km:kind "kana" ;
+  km:modernForm "め" ;
+  skos:inScheme <https://kosekimegane.com/data> .
+km:U6BDB-kana a skos:Concept ;
+  skos:notation "毛" ;
+  skos:prefLabel "毛"@ja ;
+  km:kind "kana" ;
+  km:modernForm "も" ;
+  skos:inScheme <https://kosekimegane.com/data> .
+km:U4E5F-kana a skos:Concept ;
+  skos:notation "也" ;
+  skos:prefLabel "也"@ja ;
+  km:kind "kana" ;
+  km:modernForm "や" ;
+  skos:inScheme <https://kosekimegane.com/data> .
+km:U7531-kana a skos:Concept ;
+  skos:notation "由" ;
+  skos:prefLabel "由"@ja ;
+  km:kind "kana" ;
+  km:modernForm "ゆ" ;
+  skos:inScheme <https://kosekimegane.com/data> .
+km:U4E0E-kana a skos:Concept ;
+  skos:notation "与" ;
+  skos:prefLabel "与"@ja ;
+  km:kind "kana" ;
+  km:modernForm "よ" ;
+  skos:inScheme <https://kosekimegane.com/data> .
+km:U826F-kana a skos:Concept ;
+  skos:notation "良" ;
+  skos:prefLabel "良"@ja ;
+  km:kind "kana" ;
+  km:modernForm "ら" ;
+  skos:inScheme <https://kosekimegane.com/data> .
+km:U5229-kana a skos:Concept ;
+  skos:notation "利" ;
+  skos:prefLabel "利"@ja ;
+  km:kind "kana" ;
+  km:modernForm "り" ;
+  skos:inScheme <https://kosekimegane.com/data> .
+km:U7559-kana a skos:Concept ;
+  skos:notation "留" ;
+  skos:prefLabel "留"@ja ;
+  km:kind "kana" ;
+  km:modernForm "る" ;
+  skos:inScheme <https://kosekimegane.com/data> .
+km:U793C-kana a skos:Concept ;
+  skos:notation "礼" ;
+  skos:prefLabel "礼"@ja ;
+  km:kind "kana" ;
+  km:modernForm "れ" ;
+  skos:inScheme <https://kosekimegane.com/data> .
+km:U5442-kana a skos:Concept ;
+  skos:notation "呂" ;
+  skos:prefLabel "呂"@ja ;
+  km:kind "kana" ;
+  km:modernForm "ろ" ;
+  skos:inScheme <https://kosekimegane.com/data> .
+km:U548C-kana a skos:Concept ;
+  skos:notation "和" ;
+  skos:prefLabel "和"@ja ;
+  km:kind "kana" ;
+  km:modernForm "わ" ;
+  skos:inScheme <https://kosekimegane.com/data> .
+km:U70BA-kana a skos:Concept ;
+  skos:notation "為" ;
+  skos:prefLabel "為"@ja ;
+  km:kind "kana" ;
+  km:modernForm "ゐ" ;
+  skos:inScheme <https://kosekimegane.com/data> .
+km:U6075-kana a skos:Concept ;
+  skos:notation "恵" ;
+  skos:prefLabel "恵"@ja ;
+  km:kind "kana" ;
+  km:modernForm "ゑ" ;
+  skos:inScheme <https://kosekimegane.com/data> .
+km:U9060-kana a skos:Concept ;
+  skos:notation "遠" ;
+  skos:prefLabel "遠"@ja ;
+  km:kind "kana" ;
+  km:modernForm "を" ;
+  skos:inScheme <https://kosekimegane.com/data> .
+km:U5FD7-kana a skos:Concept ;
+  skos:notation "志" ;
+  skos:prefLabel "志"@ja ;
+  km:kind "kana" ;
+  km:modernForm "し" ;
+  skos:inScheme <https://kosekimegane.com/data> .
+km:U1B001 a skos:Concept ;
+  skos:notation "𛀁", "U+1B001" ;
+  skos:prefLabel "𛀁"@ja ;
+  km:kind "hentaigana" ;
+  km:parentKanji "江" ;
+  km:modernForm "え" ;
+  skos:inScheme <https://kosekimegane.com/data> .
+km:U1B002 a skos:Concept ;
+  skos:notation "𛀂", "U+1B002" ;
+  skos:prefLabel "𛀂"@ja ;
+  km:kind "hentaigana" ;
+  km:parentKanji "安" ;
+  km:modernForm "あ" ;
+  skos:inScheme <https://kosekimegane.com/data> .
+km:U1B003 a skos:Concept ;
+  skos:notation "𛀃", "U+1B003" ;
+  skos:prefLabel "𛀃"@ja ;
+  km:kind "hentaigana" ;
+  km:parentKanji "愛" ;
+  km:modernForm "あ" ;
+  skos:inScheme <https://kosekimegane.com/data> .
+km:U1B004 a skos:Concept ;
+  skos:notation "𛀄", "U+1B004" ;
+  skos:prefLabel "𛀄"@ja ;
+  km:kind "hentaigana" ;
+  km:parentKanji "阿" ;
+  km:modernForm "あ" ;
+  skos:inScheme <https://kosekimegane.com/data> .
+km:U1B005 a skos:Concept ;
+  skos:notation "𛀅", "U+1B005" ;
+  skos:prefLabel "𛀅"@ja ;
+  km:kind "hentaigana" ;
+  km:parentKanji "惡" ;
+  km:modernForm "あ", "を" ;
+  skos:inScheme <https://kosekimegane.com/data> .
+km:U1B006 a skos:Concept ;
+  skos:notation "𛀆", "U+1B006" ;
+  skos:prefLabel "𛀆"@ja ;
+  km:kind "hentaigana" ;
+  km:parentKanji "以" ;
+  km:modernForm "い" ;
+  skos:inScheme <https://kosekimegane.com/data> .
+km:U1B007 a skos:Concept ;
+  skos:notation "𛀇", "U+1B007" ;
+  skos:prefLabel "𛀇"@ja ;
+  km:kind "hentaigana" ;
+  km:parentKanji "伊" ;
+  km:modernForm "い" ;
+  skos:inScheme <https://kosekimegane.com/data> .
+km:U1B008 a skos:Concept ;
+  skos:notation "𛀈", "U+1B008" ;
+  skos:prefLabel "𛀈"@ja ;
+  km:kind "hentaigana" ;
+  km:parentKanji "意" ;
+  km:modernForm "い" ;
+  skos:inScheme <https://kosekimegane.com/data> .
+km:U1B009 a skos:Concept ;
+  skos:notation "𛀉", "U+1B009" ;
+  skos:prefLabel "𛀉"@ja ;
+  km:kind "hentaigana" ;
+  km:parentKanji "移" ;
+  km:modernForm "い" ;
+  skos:inScheme <https://kosekimegane.com/data> .
+km:U1B00A a skos:Concept ;
+  skos:notation "𛀊", "U+1B00A" ;
+  skos:prefLabel "𛀊"@ja ;
+  km:kind "hentaigana" ;
+  km:parentKanji "宇" ;
+  km:modernForm "う" ;
+  skos:inScheme <https://kosekimegane.com/data> .
+km:U1B00B a skos:Concept ;
+  skos:notation "𛀋", "U+1B00B" ;
+  skos:prefLabel "𛀋"@ja ;
+  km:kind "hentaigana" ;
+  km:parentKanji "宇" ;
+  km:modernForm "う" ;
+  skos:inScheme <https://kosekimegane.com/data> .
+km:U1B00C a skos:Concept ;
+  skos:notation "𛀌", "U+1B00C" ;
+  skos:prefLabel "𛀌"@ja ;
+  km:kind "hentaigana" ;
+  km:parentKanji "憂" ;
+  km:modernForm "う" ;
+  skos:inScheme <https://kosekimegane.com/data> .
+km:U1B00D a skos:Concept ;
+  skos:notation "𛀍", "U+1B00D" ;
+  skos:prefLabel "𛀍"@ja ;
+  km:kind "hentaigana" ;
+  km:parentKanji "有" ;
+  km:modernForm "う" ;
+  skos:inScheme <https://kosekimegane.com/data> .
+km:U1B00E a skos:Concept ;
+  skos:notation "𛀎", "U+1B00E" ;
+  skos:prefLabel "𛀎"@ja ;
+  km:kind "hentaigana" ;
+  km:parentKanji "雲" ;
+  km:modernForm "う" ;
+  skos:inScheme <https://kosekimegane.com/data> .
+km:U1B00F a skos:Concept ;
+  skos:notation "𛀏", "U+1B00F" ;
+  skos:prefLabel "𛀏"@ja ;
+  km:kind "hentaigana" ;
+  km:parentKanji "盈" ;
+  km:modernForm "え" ;
+  skos:inScheme <https://kosekimegane.com/data> .
+km:U1B010 a skos:Concept ;
+  skos:notation "𛀐", "U+1B010" ;
+  skos:prefLabel "𛀐"@ja ;
+  km:kind "hentaigana" ;
+  km:parentKanji "縁" ;
+  km:modernForm "え" ;
+  skos:inScheme <https://kosekimegane.com/data> .
+km:U1B011 a skos:Concept ;
+  skos:notation "𛀑", "U+1B011" ;
+  skos:prefLabel "𛀑"@ja ;
+  km:kind "hentaigana" ;
+  km:parentKanji "衣" ;
+  km:modernForm "え" ;
+  skos:inScheme <https://kosekimegane.com/data> .
+km:U1B012 a skos:Concept ;
+  skos:notation "𛀒", "U+1B012" ;
+  skos:prefLabel "𛀒"@ja ;
+  km:kind "hentaigana" ;
+  km:parentKanji "衣" ;
+  km:modernForm "え" ;
+  skos:inScheme <https://kosekimegane.com/data> .
+km:U1B013 a skos:Concept ;
+  skos:notation "𛀓", "U+1B013" ;
+  skos:prefLabel "𛀓"@ja ;
+  km:kind "hentaigana" ;
+  km:parentKanji "要" ;
+  km:modernForm "え" ;
+  skos:inScheme <https://kosekimegane.com/data> .
+km:U1B014 a skos:Concept ;
+  skos:notation "𛀔", "U+1B014" ;
+  skos:prefLabel "𛀔"@ja ;
+  km:kind "hentaigana" ;
+  km:parentKanji "於" ;
+  km:modernForm "お" ;
+  skos:inScheme <https://kosekimegane.com/data> .
+km:U1B015 a skos:Concept ;
+  skos:notation "𛀕", "U+1B015" ;
+  skos:prefLabel "𛀕"@ja ;
+  km:kind "hentaigana" ;
+  km:parentKanji "於" ;
+  km:modernForm "お" ;
+  skos:inScheme <https://kosekimegane.com/data> .
+km:U1B016 a skos:Concept ;
+  skos:notation "𛀖", "U+1B016" ;
+  skos:prefLabel "𛀖"@ja ;
+  km:kind "hentaigana" ;
+  km:parentKanji "隱" ;
+  km:modernForm "お" ;
+  skos:inScheme <https://kosekimegane.com/data> .
+km:U1B017 a skos:Concept ;
+  skos:notation "𛀗", "U+1B017" ;
+  skos:prefLabel "𛀗"@ja ;
+  km:kind "hentaigana" ;
+  km:parentKanji "佳" ;
+  km:modernForm "か" ;
+  skos:inScheme <https://kosekimegane.com/data> .
+km:U1B018 a skos:Concept ;
+  skos:notation "𛀘", "U+1B018" ;
+  skos:prefLabel "𛀘"@ja ;
+  km:kind "hentaigana" ;
+  km:parentKanji "加" ;
+  km:modernForm "か" ;
+  skos:inScheme <https://kosekimegane.com/data> .
+km:U1B019 a skos:Concept ;
+  skos:notation "𛀙", "U+1B019" ;
+  skos:prefLabel "𛀙"@ja ;
+  km:kind "hentaigana" ;
+  km:parentKanji "可" ;
+  km:modernForm "か" ;
+  skos:inScheme <https://kosekimegane.com/data> .
+km:U1B01A a skos:Concept ;
+  skos:notation "𛀚", "U+1B01A" ;
+  skos:prefLabel "𛀚"@ja ;
+  km:kind "hentaigana" ;
+  km:parentKanji "可" ;
+  km:modernForm "か" ;
+  skos:inScheme <https://kosekimegane.com/data> .
+km:U1B01B a skos:Concept ;
+  skos:notation "𛀛", "U+1B01B" ;
+  skos:prefLabel "𛀛"@ja ;
+  km:kind "hentaigana" ;
+  km:parentKanji "嘉" ;
+  km:modernForm "か" ;
+  skos:inScheme <https://kosekimegane.com/data> .
+km:U1B01C a skos:Concept ;
+  skos:notation "𛀜", "U+1B01C" ;
+  skos:prefLabel "𛀜"@ja ;
+  km:kind "hentaigana" ;
+  km:parentKanji "我" ;
+  km:modernForm "か" ;
+  skos:inScheme <https://kosekimegane.com/data> .
+km:U1B01D a skos:Concept ;
+  skos:notation "𛀝", "U+1B01D" ;
+  skos:prefLabel "𛀝"@ja ;
+  km:kind "hentaigana" ;
+  km:parentKanji "歟" ;
+  km:modernForm "か" ;
+  skos:inScheme <https://kosekimegane.com/data> .
+km:U1B01E a skos:Concept ;
+  skos:notation "𛀞", "U+1B01E" ;
+  skos:prefLabel "𛀞"@ja ;
+  km:kind "hentaigana" ;
+  km:parentKanji "賀" ;
+  km:modernForm "か" ;
+  skos:inScheme <https://kosekimegane.com/data> .
+km:U1B01F a skos:Concept ;
+  skos:notation "𛀟", "U+1B01F" ;
+  skos:prefLabel "𛀟"@ja ;
+  km:kind "hentaigana" ;
+  km:parentKanji "閑" ;
+  km:modernForm "か" ;
+  skos:inScheme <https://kosekimegane.com/data> .
+km:U1B020 a skos:Concept ;
+  skos:notation "𛀠", "U+1B020" ;
+  skos:prefLabel "𛀠"@ja ;
+  km:kind "hentaigana" ;
+  km:parentKanji "香" ;
+  km:modernForm "か" ;
+  skos:inScheme <https://kosekimegane.com/data> .
+km:U1B021 a skos:Concept ;
+  skos:notation "𛀡", "U+1B021" ;
+  skos:prefLabel "𛀡"@ja ;
+  km:kind "hentaigana" ;
+  km:parentKanji "駕" ;
+  km:modernForm "か" ;
+  skos:inScheme <https://kosekimegane.com/data> .
+km:U1B022 a skos:Concept ;
+  skos:notation "𛀢", "U+1B022" ;
+  skos:prefLabel "𛀢"@ja ;
+  km:kind "hentaigana" ;
+  km:parentKanji "家" ;
+  km:modernForm "か", "け" ;
+  skos:inScheme <https://kosekimegane.com/data> .
+km:U1B023 a skos:Concept ;
+  skos:notation "𛀣", "U+1B023" ;
+  skos:prefLabel "𛀣"@ja ;
+  km:kind "hentaigana" ;
+  km:parentKanji "喜" ;
+  km:modernForm "き" ;
+  skos:inScheme <https://kosekimegane.com/data> .
+km:U1B024 a skos:Concept ;
+  skos:notation "𛀤", "U+1B024" ;
+  skos:prefLabel "𛀤"@ja ;
+  km:kind "hentaigana" ;
+  km:parentKanji "幾" ;
+  km:modernForm "き" ;
+  skos:inScheme <https://kosekimegane.com/data> .
+km:U1B025 a skos:Concept ;
+  skos:notation "𛀥", "U+1B025" ;
+  skos:prefLabel "𛀥"@ja ;
+  km:kind "hentaigana" ;
+  km:parentKanji "幾" ;
+  km:modernForm "き" ;
+  skos:inScheme <https://kosekimegane.com/data> .
+km:U1B026 a skos:Concept ;
+  skos:notation "𛀦", "U+1B026" ;
+  skos:prefLabel "𛀦"@ja ;
+  km:kind "hentaigana" ;
+  km:parentKanji "支" ;
+  km:modernForm "き" ;
+  skos:inScheme <https://kosekimegane.com/data> .
+km:U1B027 a skos:Concept ;
+  skos:notation "𛀧", "U+1B027" ;
+  skos:prefLabel "𛀧"@ja ;
+  km:kind "hentaigana" ;
+  km:parentKanji "木" ;
+  km:modernForm "き" ;
+  skos:inScheme <https://kosekimegane.com/data> .
+km:U1B028 a skos:Concept ;
+  skos:notation "𛀨", "U+1B028" ;
+  skos:prefLabel "𛀨"@ja ;
+  km:kind "hentaigana" ;
+  km:parentKanji "祈" ;
+  km:modernForm "き" ;
+  skos:inScheme <https://kosekimegane.com/data> .
+km:U1B029 a skos:Concept ;
+  skos:notation "𛀩", "U+1B029" ;
+  skos:prefLabel "𛀩"@ja ;
+  km:kind "hentaigana" ;
+  km:parentKanji "貴" ;
+  km:modernForm "き" ;
+  skos:inScheme <https://kosekimegane.com/data> .
+km:U1B02A a skos:Concept ;
+  skos:notation "𛀪", "U+1B02A" ;
+  skos:prefLabel "𛀪"@ja ;
+  km:kind "hentaigana" ;
+  km:parentKanji "起" ;
+  km:modernForm "き" ;
+  skos:inScheme <https://kosekimegane.com/data> .
+km:U1B02B a skos:Concept ;
+  skos:notation "𛀫", "U+1B02B" ;
+  skos:prefLabel "𛀫"@ja ;
+  km:kind "hentaigana" ;
+  km:parentKanji "久" ;
+  km:modernForm "く" ;
+  skos:inScheme <https://kosekimegane.com/data> .
+km:U1B02C a skos:Concept ;
+  skos:notation "𛀬", "U+1B02C" ;
+  skos:prefLabel "𛀬"@ja ;
+  km:kind "hentaigana" ;
+  km:parentKanji "久" ;
+  km:modernForm "く" ;
+  skos:inScheme <https://kosekimegane.com/data> .
+km:U1B02D a skos:Concept ;
+  skos:notation "𛀭", "U+1B02D" ;
+  skos:prefLabel "𛀭"@ja ;
+  km:kind "hentaigana" ;
+  km:parentKanji "九" ;
+  km:modernForm "く" ;
+  skos:inScheme <https://kosekimegane.com/data> .
+km:U1B02E a skos:Concept ;
+  skos:notation "𛀮", "U+1B02E" ;
+  skos:prefLabel "𛀮"@ja ;
+  km:kind "hentaigana" ;
+  km:parentKanji "供" ;
+  km:modernForm "く" ;
+  skos:inScheme <https://kosekimegane.com/data> .
+km:U1B02F a skos:Concept ;
+  skos:notation "𛀯", "U+1B02F" ;
+  skos:prefLabel "𛀯"@ja ;
+  km:kind "hentaigana" ;
+  km:parentKanji "倶" ;
+  km:modernForm "く" ;
+  skos:inScheme <https://kosekimegane.com/data> .
+km:U1B030 a skos:Concept ;
+  skos:notation "𛀰", "U+1B030" ;
+  skos:prefLabel "𛀰"@ja ;
+  km:kind "hentaigana" ;
+  km:parentKanji "具" ;
+  km:modernForm "く" ;
+  skos:inScheme <https://kosekimegane.com/data> .
+km:U1B031 a skos:Concept ;
+  skos:notation "𛀱", "U+1B031" ;
+  skos:prefLabel "𛀱"@ja ;
+  km:kind "hentaigana" ;
+  km:parentKanji "求" ;
+  km:modernForm "く" ;
+  skos:inScheme <https://kosekimegane.com/data> .
+km:U1B032 a skos:Concept ;
+  skos:notation "𛀲", "U+1B032" ;
+  skos:prefLabel "𛀲"@ja ;
+  km:kind "hentaigana" ;
+  km:parentKanji "介" ;
+  km:modernForm "け" ;
+  skos:inScheme <https://kosekimegane.com/data> .
+km:U1B033 a skos:Concept ;
+  skos:notation "𛀳", "U+1B033" ;
+  skos:prefLabel "𛀳"@ja ;
+  km:kind "hentaigana" ;
+  km:parentKanji "介" ;
+  km:modernForm "け" ;
+  skos:inScheme <https://kosekimegane.com/data> .
+km:U1B034 a skos:Concept ;
+  skos:notation "𛀴", "U+1B034" ;
+  skos:prefLabel "𛀴"@ja ;
+  km:kind "hentaigana" ;
+  km:parentKanji "希" ;
+  km:modernForm "け" ;
+  skos:inScheme <https://kosekimegane.com/data> .
+km:U1B035 a skos:Concept ;
+  skos:notation "𛀵", "U+1B035" ;
+  skos:prefLabel "𛀵"@ja ;
+  km:kind "hentaigana" ;
+  km:parentKanji "氣" ;
+  km:modernForm "け" ;
+  skos:inScheme <https://kosekimegane.com/data> .
+km:U1B036 a skos:Concept ;
+  skos:notation "𛀶", "U+1B036" ;
+  skos:prefLabel "𛀶"@ja ;
+  km:kind "hentaigana" ;
+  km:parentKanji "計" ;
+  km:modernForm "け" ;
+  skos:inScheme <https://kosekimegane.com/data> .
+km:U1B037 a skos:Concept ;
+  skos:notation "𛀷", "U+1B037" ;
+  skos:prefLabel "𛀷"@ja ;
+  km:kind "hentaigana" ;
+  km:parentKanji "遣" ;
+  km:modernForm "け" ;
+  skos:inScheme <https://kosekimegane.com/data> .
+km:U1B038 a skos:Concept ;
+  skos:notation "𛀸", "U+1B038" ;
+  skos:prefLabel "𛀸"@ja ;
+  km:kind "hentaigana" ;
+  km:parentKanji "古" ;
+  km:modernForm "こ" ;
+  skos:inScheme <https://kosekimegane.com/data> .
+km:U1B039 a skos:Concept ;
+  skos:notation "𛀹", "U+1B039" ;
+  skos:prefLabel "𛀹"@ja ;
+  km:kind "hentaigana" ;
+  km:parentKanji "故" ;
+  km:modernForm "こ" ;
+  skos:inScheme <https://kosekimegane.com/data> .
+km:U1B03A a skos:Concept ;
+  skos:notation "𛀺", "U+1B03A" ;
+  skos:prefLabel "𛀺"@ja ;
+  km:kind "hentaigana" ;
+  km:parentKanji "許" ;
+  km:modernForm "こ" ;
+  skos:inScheme <https://kosekimegane.com/data> .
+km:U1B03B a skos:Concept ;
+  skos:notation "𛀻", "U+1B03B" ;
+  skos:prefLabel "𛀻"@ja ;
+  km:kind "hentaigana" ;
+  km:parentKanji "期" ;
+  km:modernForm "こ", "き" ;
+  skos:inScheme <https://kosekimegane.com/data> .
+km:U1B03C a skos:Concept ;
+  skos:notation "𛀼", "U+1B03C" ;
+  skos:prefLabel "𛀼"@ja ;
+  km:kind "hentaigana" ;
+  km:parentKanji "乍" ;
+  km:modernForm "さ" ;
+  skos:inScheme <https://kosekimegane.com/data> .
+km:U1B03D a skos:Concept ;
+  skos:notation "𛀽", "U+1B03D" ;
+  skos:prefLabel "𛀽"@ja ;
+  km:kind "hentaigana" ;
+  km:parentKanji "佐" ;
+  km:modernForm "さ" ;
+  skos:inScheme <https://kosekimegane.com/data> .
+km:U1B03E a skos:Concept ;
+  skos:notation "𛀾", "U+1B03E" ;
+  skos:prefLabel "𛀾"@ja ;
+  km:kind "hentaigana" ;
+  km:parentKanji "佐" ;
+  km:modernForm "さ" ;
+  skos:inScheme <https://kosekimegane.com/data> .
+km:U1B03F a skos:Concept ;
+  skos:notation "𛀿", "U+1B03F" ;
+  skos:prefLabel "𛀿"@ja ;
+  km:kind "hentaigana" ;
+  km:parentKanji "左" ;
+  km:modernForm "さ" ;
+  skos:inScheme <https://kosekimegane.com/data> .
+km:U1B040 a skos:Concept ;
+  skos:notation "𛁀", "U+1B040" ;
+  skos:prefLabel "𛁀"@ja ;
+  km:kind "hentaigana" ;
+  km:parentKanji "差" ;
+  km:modernForm "さ" ;
+  skos:inScheme <https://kosekimegane.com/data> .
+km:U1B041 a skos:Concept ;
+  skos:notation "𛁁", "U+1B041" ;
+  skos:prefLabel "𛁁"@ja ;
+  km:kind "hentaigana" ;
+  km:parentKanji "散" ;
+  km:modernForm "さ" ;
+  skos:inScheme <https://kosekimegane.com/data> .
+km:U1B042 a skos:Concept ;
+  skos:notation "𛁂", "U+1B042" ;
+  skos:prefLabel "𛁂"@ja ;
+  km:kind "hentaigana" ;
+  km:parentKanji "斜" ;
+  km:modernForm "さ" ;
+  skos:inScheme <https://kosekimegane.com/data> .
+km:U1B043 a skos:Concept ;
+  skos:notation "𛁃", "U+1B043" ;
+  skos:prefLabel "𛁃"@ja ;
+  km:kind "hentaigana" ;
+  km:parentKanji "沙" ;
+  km:modernForm "さ" ;
+  skos:inScheme <https://kosekimegane.com/data> .
+km:U1B044 a skos:Concept ;
+  skos:notation "𛁄", "U+1B044" ;
+  skos:prefLabel "𛁄"@ja ;
+  km:kind "hentaigana" ;
+  km:parentKanji "之" ;
+  km:modernForm "し" ;
+  skos:inScheme <https://kosekimegane.com/data> .
+km:U1B045 a skos:Concept ;
+  skos:notation "𛁅", "U+1B045" ;
+  skos:prefLabel "𛁅"@ja ;
+  km:kind "hentaigana" ;
+  km:parentKanji "之" ;
+  km:modernForm "し" ;
+  skos:inScheme <https://kosekimegane.com/data> .
+km:U1B046 a skos:Concept ;
+  skos:notation "𛁆", "U+1B046" ;
+  skos:prefLabel "𛁆"@ja ;
+  km:kind "hentaigana" ;
+  km:parentKanji "事" ;
+  km:modernForm "し" ;
+  skos:inScheme <https://kosekimegane.com/data> .
+km:U1B047 a skos:Concept ;
+  skos:notation "𛁇", "U+1B047" ;
+  skos:prefLabel "𛁇"@ja ;
+  km:kind "hentaigana" ;
+  km:parentKanji "四" ;
+  km:modernForm "し" ;
+  skos:inScheme <https://kosekimegane.com/data> .
+km:U1B048 a skos:Concept ;
+  skos:notation "𛁈", "U+1B048" ;
+  skos:prefLabel "𛁈"@ja ;
+  km:kind "hentaigana" ;
+  km:parentKanji "志" ;
+  km:modernForm "し" ;
+  skos:inScheme <https://kosekimegane.com/data> .
+km:U1B049 a skos:Concept ;
+  skos:notation "𛁉", "U+1B049" ;
+  skos:prefLabel "𛁉"@ja ;
+  km:kind "hentaigana" ;
+  km:parentKanji "新" ;
+  km:modernForm "し" ;
+  skos:inScheme <https://kosekimegane.com/data> .
+km:U1B04A a skos:Concept ;
+  skos:notation "𛁊", "U+1B04A" ;
+  skos:prefLabel "𛁊"@ja ;
+  km:kind "hentaigana" ;
+  km:parentKanji "受" ;
+  km:modernForm "す" ;
+  skos:inScheme <https://kosekimegane.com/data> .
+km:U1B04B a skos:Concept ;
+  skos:notation "𛁋", "U+1B04B" ;
+  skos:prefLabel "𛁋"@ja ;
+  km:kind "hentaigana" ;
+  km:parentKanji "壽" ;
+  km:modernForm "す" ;
+  skos:inScheme <https://kosekimegane.com/data> .
+km:U1B04C a skos:Concept ;
+  skos:notation "𛁌", "U+1B04C" ;
+  skos:prefLabel "𛁌"@ja ;
+  km:kind "hentaigana" ;
+  km:parentKanji "數" ;
+  km:modernForm "す" ;
+  skos:inScheme <https://kosekimegane.com/data> .
+km:U1B04D a skos:Concept ;
+  skos:notation "𛁍", "U+1B04D" ;
+  skos:prefLabel "𛁍"@ja ;
+  km:kind "hentaigana" ;
+  km:parentKanji "數" ;
+  km:modernForm "す" ;
+  skos:inScheme <https://kosekimegane.com/data> .
+km:U1B04E a skos:Concept ;
+  skos:notation "𛁎", "U+1B04E" ;
+  skos:prefLabel "𛁎"@ja ;
+  km:kind "hentaigana" ;
+  km:parentKanji "春" ;
+  km:modernForm "す" ;
+  skos:inScheme <https://kosekimegane.com/data> .
+km:U1B04F a skos:Concept ;
+  skos:notation "𛁏", "U+1B04F" ;
+  skos:prefLabel "𛁏"@ja ;
+  km:kind "hentaigana" ;
+  km:parentKanji "春" ;
+  km:modernForm "す" ;
+  skos:inScheme <https://kosekimegane.com/data> .
+km:U1B050 a skos:Concept ;
+  skos:notation "𛁐", "U+1B050" ;
+  skos:prefLabel "𛁐"@ja ;
+  km:kind "hentaigana" ;
+  km:parentKanji "須" ;
+  km:modernForm "す" ;
+  skos:inScheme <https://kosekimegane.com/data> .
+km:U1B051 a skos:Concept ;
+  skos:notation "𛁑", "U+1B051" ;
+  skos:prefLabel "𛁑"@ja ;
+  km:kind "hentaigana" ;
+  km:parentKanji "須" ;
+  km:modernForm "す" ;
+  skos:inScheme <https://kosekimegane.com/data> .
+km:U1B052 a skos:Concept ;
+  skos:notation "𛁒", "U+1B052" ;
+  skos:prefLabel "𛁒"@ja ;
+  km:kind "hentaigana" ;
+  km:parentKanji "世" ;
+  km:modernForm "せ" ;
+  skos:inScheme <https://kosekimegane.com/data> .
+km:U1B053 a skos:Concept ;
+  skos:notation "𛁓", "U+1B053" ;
+  skos:prefLabel "𛁓"@ja ;
+  km:kind "hentaigana" ;
+  km:parentKanji "世" ;
+  km:modernForm "せ" ;
+  skos:inScheme <https://kosekimegane.com/data> .
+km:U1B054 a skos:Concept ;
+  skos:notation "𛁔", "U+1B054" ;
+  skos:prefLabel "𛁔"@ja ;
+  km:kind "hentaigana" ;
+  km:parentKanji "世" ;
+  km:modernForm "せ" ;
+  skos:inScheme <https://kosekimegane.com/data> .
+km:U1B055 a skos:Concept ;
+  skos:notation "𛁕", "U+1B055" ;
+  skos:prefLabel "𛁕"@ja ;
+  km:kind "hentaigana" ;
+  km:parentKanji "勢" ;
+  km:modernForm "せ" ;
+  skos:inScheme <https://kosekimegane.com/data> .
+km:U1B056 a skos:Concept ;
+  skos:notation "𛁖", "U+1B056" ;
+  skos:prefLabel "𛁖"@ja ;
+  km:kind "hentaigana" ;
+  km:parentKanji "聲" ;
+  km:modernForm "せ" ;
+  skos:inScheme <https://kosekimegane.com/data> .
+km:U1B057 a skos:Concept ;
+  skos:notation "𛁗", "U+1B057" ;
+  skos:prefLabel "𛁗"@ja ;
+  km:kind "hentaigana" ;
+  km:parentKanji "所" ;
+  km:modernForm "そ" ;
+  skos:inScheme <https://kosekimegane.com/data> .
+km:U1B058 a skos:Concept ;
+  skos:notation "𛁘", "U+1B058" ;
+  skos:prefLabel "𛁘"@ja ;
+  km:kind "hentaigana" ;
+  km:parentKanji "所" ;
+  km:modernForm "そ" ;
+  skos:inScheme <https://kosekimegane.com/data> .
+km:U1B059 a skos:Concept ;
+  skos:notation "𛁙", "U+1B059" ;
+  skos:prefLabel "𛁙"@ja ;
+  km:kind "hentaigana" ;
+  km:parentKanji "曾" ;
+  km:modernForm "そ" ;
+  skos:inScheme <https://kosekimegane.com/data> .
+km:U1B05A a skos:Concept ;
+  skos:notation "𛁚", "U+1B05A" ;
+  skos:prefLabel "𛁚"@ja ;
+  km:kind "hentaigana" ;
+  km:parentKanji "曾" ;
+  km:modernForm "そ" ;
+  skos:inScheme <https://kosekimegane.com/data> .
+km:U1B05B a skos:Concept ;
+  skos:notation "𛁛", "U+1B05B" ;
+  skos:prefLabel "𛁛"@ja ;
+  km:kind "hentaigana" ;
+  km:parentKanji "楚" ;
+  km:modernForm "そ" ;
+  skos:inScheme <https://kosekimegane.com/data> .
+km:U1B05C a skos:Concept ;
+  skos:notation "𛁜", "U+1B05C" ;
+  skos:prefLabel "𛁜"@ja ;
+  km:kind "hentaigana" ;
+  km:parentKanji "蘇" ;
+  km:modernForm "そ" ;
+  skos:inScheme <https://kosekimegane.com/data> .
+km:U1B05D a skos:Concept ;
+  skos:notation "𛁝", "U+1B05D" ;
+  skos:prefLabel "𛁝"@ja ;
+  km:kind "hentaigana" ;
+  km:parentKanji "處" ;
+  km:modernForm "そ" ;
+  skos:inScheme <https://kosekimegane.com/data> .
+km:U1B05E a skos:Concept ;
+  skos:notation "𛁞", "U+1B05E" ;
+  skos:prefLabel "𛁞"@ja ;
+  km:kind "hentaigana" ;
+  km:parentKanji "堂" ;
+  km:modernForm "た" ;
+  skos:inScheme <https://kosekimegane.com/data> .
+km:U1B05F a skos:Concept ;
+  skos:notation "𛁟", "U+1B05F" ;
+  skos:prefLabel "𛁟"@ja ;
+  km:kind "hentaigana" ;
+  km:parentKanji "多" ;
+  km:modernForm "た" ;
+  skos:inScheme <https://kosekimegane.com/data> .
+km:U1B060 a skos:Concept ;
+  skos:notation "𛁠", "U+1B060" ;
+  skos:prefLabel "𛁠"@ja ;
+  km:kind "hentaigana" ;
+  km:parentKanji "多" ;
+  km:modernForm "た" ;
+  skos:inScheme <https://kosekimegane.com/data> .
+km:U1B061 a skos:Concept ;
+  skos:notation "𛁡", "U+1B061" ;
+  skos:prefLabel "𛁡"@ja ;
+  km:kind "hentaigana" ;
+  km:parentKanji "當" ;
+  km:modernForm "た" ;
+  skos:inScheme <https://kosekimegane.com/data> .
+km:U1B062 a skos:Concept ;
+  skos:notation "𛁢", "U+1B062" ;
+  skos:prefLabel "𛁢"@ja ;
+  km:kind "hentaigana" ;
+  km:parentKanji "千" ;
+  km:modernForm "ち" ;
+  skos:inScheme <https://kosekimegane.com/data> .
+km:U1B063 a skos:Concept ;
+  skos:notation "𛁣", "U+1B063" ;
+  skos:prefLabel "𛁣"@ja ;
+  km:kind "hentaigana" ;
+  km:parentKanji "地" ;
+  km:modernForm "ち" ;
+  skos:inScheme <https://kosekimegane.com/data> .
+km:U1B064 a skos:Concept ;
+  skos:notation "𛁤", "U+1B064" ;
+  skos:prefLabel "𛁤"@ja ;
+  km:kind "hentaigana" ;
+  km:parentKanji "智" ;
+  km:modernForm "ち" ;
+  skos:inScheme <https://kosekimegane.com/data> .
+km:U1B065 a skos:Concept ;
+  skos:notation "𛁥", "U+1B065" ;
+  skos:prefLabel "𛁥"@ja ;
+  km:kind "hentaigana" ;
+  km:parentKanji "知" ;
+  km:modernForm "ち" ;
+  skos:inScheme <https://kosekimegane.com/data> .
+km:U1B066 a skos:Concept ;
+  skos:notation "𛁦", "U+1B066" ;
+  skos:prefLabel "𛁦"@ja ;
+  km:kind "hentaigana" ;
+  km:parentKanji "知" ;
+  km:modernForm "ち" ;
+  skos:inScheme <https://kosekimegane.com/data> .
+km:U1B067 a skos:Concept ;
+  skos:notation "𛁧", "U+1B067" ;
+  skos:prefLabel "𛁧"@ja ;
+  km:kind "hentaigana" ;
+  km:parentKanji "致" ;
+  km:modernForm "ち" ;
+  skos:inScheme <https://kosekimegane.com/data> .
+km:U1B068 a skos:Concept ;
+  skos:notation "𛁨", "U+1B068" ;
+  skos:prefLabel "𛁨"@ja ;
+  km:kind "hentaigana" ;
+  km:parentKanji "遲" ;
+  km:modernForm "ち" ;
+  skos:inScheme <https://kosekimegane.com/data> .
+km:U1B069 a skos:Concept ;
+  skos:notation "𛁩", "U+1B069" ;
+  skos:prefLabel "𛁩"@ja ;
+  km:kind "hentaigana" ;
+  km:parentKanji "川" ;
+  km:modernForm "つ" ;
+  skos:inScheme <https://kosekimegane.com/data> .
+km:U1B06A a skos:Concept ;
+  skos:notation "𛁪", "U+1B06A" ;
+  skos:prefLabel "𛁪"@ja ;
+  km:kind "hentaigana" ;
+  km:parentKanji "川" ;
+  km:modernForm "つ" ;
+  skos:inScheme <https://kosekimegane.com/data> .
+km:U1B06B a skos:Concept ;
+  skos:notation "𛁫", "U+1B06B" ;
+  skos:prefLabel "𛁫"@ja ;
+  km:kind "hentaigana" ;
+  km:parentKanji "津" ;
+  km:modernForm "つ" ;
+  skos:inScheme <https://kosekimegane.com/data> .
+km:U1B06C a skos:Concept ;
+  skos:notation "𛁬", "U+1B06C" ;
+  skos:prefLabel "𛁬"@ja ;
+  km:kind "hentaigana" ;
+  km:parentKanji "都" ;
+  km:modernForm "つ" ;
+  skos:inScheme <https://kosekimegane.com/data> .
+km:U1B06D a skos:Concept ;
+  skos:notation "𛁭", "U+1B06D" ;
+  skos:prefLabel "𛁭"@ja ;
+  km:kind "hentaigana" ;
+  km:parentKanji "徒" ;
+  km:modernForm "つ", "と" ;
+  skos:inScheme <https://kosekimegane.com/data> .
+km:U1B06E a skos:Concept ;
+  skos:notation "𛁮", "U+1B06E" ;
+  skos:prefLabel "𛁮"@ja ;
+  km:kind "hentaigana" ;
+  km:parentKanji "亭" ;
+  km:modernForm "て" ;
+  skos:inScheme <https://kosekimegane.com/data> .
+km:U1B06F a skos:Concept ;
+  skos:notation "𛁯", "U+1B06F" ;
+  skos:prefLabel "𛁯"@ja ;
+  km:kind "hentaigana" ;
+  km:parentKanji "低" ;
+  km:modernForm "て" ;
+  skos:inScheme <https://kosekimegane.com/data> .
+km:U1B070 a skos:Concept ;
+  skos:notation "𛁰", "U+1B070" ;
+  skos:prefLabel "𛁰"@ja ;
+  km:kind "hentaigana" ;
+  km:parentKanji "傳" ;
+  km:modernForm "て" ;
+  skos:inScheme <https://kosekimegane.com/data> .
+km:U1B071 a skos:Concept ;
+  skos:notation "𛁱", "U+1B071" ;
+  skos:prefLabel "𛁱"@ja ;
+  km:kind "hentaigana" ;
+  km:parentKanji "天" ;
+  km:modernForm "て" ;
+  skos:inScheme <https://kosekimegane.com/data> .
+km:U1B072 a skos:Concept ;
+  skos:notation "𛁲", "U+1B072" ;
+  skos:prefLabel "𛁲"@ja ;
+  km:kind "hentaigana" ;
+  km:parentKanji "天" ;
+  km:modernForm "て" ;
+  skos:inScheme <https://kosekimegane.com/data> .
+km:U1B073 a skos:Concept ;
+  skos:notation "𛁳", "U+1B073" ;
+  skos:prefLabel "𛁳"@ja ;
+  km:kind "hentaigana" ;
+  km:parentKanji "天" ;
+  km:modernForm "て" ;
+  skos:inScheme <https://kosekimegane.com/data> .
+km:U1B074 a skos:Concept ;
+  skos:notation "𛁴", "U+1B074" ;
+  skos:prefLabel "𛁴"@ja ;
+  km:kind "hentaigana" ;
+  km:parentKanji "帝" ;
+  km:modernForm "て" ;
+  skos:inScheme <https://kosekimegane.com/data> .
+km:U1B075 a skos:Concept ;
+  skos:notation "𛁵", "U+1B075" ;
+  skos:prefLabel "𛁵"@ja ;
+  km:kind "hentaigana" ;
+  km:parentKanji "弖" ;
+  km:modernForm "て" ;
+  skos:inScheme <https://kosekimegane.com/data> .
+km:U1B076 a skos:Concept ;
+  skos:notation "𛁶", "U+1B076" ;
+  skos:prefLabel "𛁶"@ja ;
+  km:kind "hentaigana" ;
+  km:parentKanji "轉" ;
+  km:modernForm "て" ;
+  skos:inScheme <https://kosekimegane.com/data> .
+km:U1B077 a skos:Concept ;
+  skos:notation "𛁷", "U+1B077" ;
+  skos:prefLabel "𛁷"@ja ;
+  km:kind "hentaigana" ;
+  km:parentKanji "土" ;
+  km:modernForm "と" ;
+  skos:inScheme <https://kosekimegane.com/data> .
+km:U1B078 a skos:Concept ;
+  skos:notation "𛁸", "U+1B078" ;
+  skos:prefLabel "𛁸"@ja ;
+  km:kind "hentaigana" ;
+  km:parentKanji "度" ;
+  km:modernForm "と" ;
+  skos:inScheme <https://kosekimegane.com/data> .
+km:U1B079 a skos:Concept ;
+  skos:notation "𛁹", "U+1B079" ;
+  skos:prefLabel "𛁹"@ja ;
+  km:kind "hentaigana" ;
+  km:parentKanji "東" ;
+  km:modernForm "と" ;
+  skos:inScheme <https://kosekimegane.com/data> .
+km:U1B07A a skos:Concept ;
+  skos:notation "𛁺", "U+1B07A" ;
+  skos:prefLabel "𛁺"@ja ;
+  km:kind "hentaigana" ;
+  km:parentKanji "登" ;
+  km:modernForm "と" ;
+  skos:inScheme <https://kosekimegane.com/data> .
+km:U1B07B a skos:Concept ;
+  skos:notation "𛁻", "U+1B07B" ;
+  skos:prefLabel "𛁻"@ja ;
+  km:kind "hentaigana" ;
+  km:parentKanji "登" ;
+  km:modernForm "と" ;
+  skos:inScheme <https://kosekimegane.com/data> .
+km:U1B07C a skos:Concept ;
+  skos:notation "𛁼", "U+1B07C" ;
+  skos:prefLabel "𛁼"@ja ;
+  km:kind "hentaigana" ;
+  km:parentKanji "砥" ;
+  km:modernForm "と" ;
+  skos:inScheme <https://kosekimegane.com/data> .
+km:U1B07D a skos:Concept ;
+  skos:notation "𛁽", "U+1B07D" ;
+  skos:prefLabel "𛁽"@ja ;
+  km:kind "hentaigana" ;
+  km:parentKanji "等" ;
+  km:modernForm "と", "ら" ;
+  skos:inScheme <https://kosekimegane.com/data> .
+km:U1B07E a skos:Concept ;
+  skos:notation "𛁾", "U+1B07E" ;
+  skos:prefLabel "𛁾"@ja ;
+  km:kind "hentaigana" ;
+  km:parentKanji "南" ;
+  km:modernForm "な" ;
+  skos:inScheme <https://kosekimegane.com/data> .
+km:U1B07F a skos:Concept ;
+  skos:notation "𛁿", "U+1B07F" ;
+  skos:prefLabel "𛁿"@ja ;
+  km:kind "hentaigana" ;
+  km:parentKanji "名" ;
+  km:modernForm "な" ;
+  skos:inScheme <https://kosekimegane.com/data> .
+km:U1B080 a skos:Concept ;
+  skos:notation "𛂀", "U+1B080" ;
+  skos:prefLabel "𛂀"@ja ;
+  km:kind "hentaigana" ;
+  km:parentKanji "奈" ;
+  km:modernForm "な" ;
+  skos:inScheme <https://kosekimegane.com/data> .
+km:U1B081 a skos:Concept ;
+  skos:notation "𛂁", "U+1B081" ;
+  skos:prefLabel "𛂁"@ja ;
+  km:kind "hentaigana" ;
+  km:parentKanji "奈" ;
+  km:modernForm "な" ;
+  skos:inScheme <https://kosekimegane.com/data> .
+km:U1B082 a skos:Concept ;
+  skos:notation "𛂂", "U+1B082" ;
+  skos:prefLabel "𛂂"@ja ;
+  km:kind "hentaigana" ;
+  km:parentKanji "奈" ;
+  km:modernForm "な" ;
+  skos:inScheme <https://kosekimegane.com/data> .
+km:U1B083 a skos:Concept ;
+  skos:notation "𛂃", "U+1B083" ;
+  skos:prefLabel "𛂃"@ja ;
+  km:kind "hentaigana" ;
+  km:parentKanji "菜" ;
+  km:modernForm "な" ;
+  skos:inScheme <https://kosekimegane.com/data> .
+km:U1B084 a skos:Concept ;
+  skos:notation "𛂄", "U+1B084" ;
+  skos:prefLabel "𛂄"@ja ;
+  km:kind "hentaigana" ;
+  km:parentKanji "那" ;
+  km:modernForm "な" ;
+  skos:inScheme <https://kosekimegane.com/data> .
+km:U1B085 a skos:Concept ;
+  skos:notation "𛂅", "U+1B085" ;
+  skos:prefLabel "𛂅"@ja ;
+  km:kind "hentaigana" ;
+  km:parentKanji "那" ;
+  km:modernForm "な" ;
+  skos:inScheme <https://kosekimegane.com/data> .
+km:U1B086 a skos:Concept ;
+  skos:notation "𛂆", "U+1B086" ;
+  skos:prefLabel "𛂆"@ja ;
+  km:kind "hentaigana" ;
+  km:parentKanji "難" ;
+  km:modernForm "な" ;
+  skos:inScheme <https://kosekimegane.com/data> .
+km:U1B087 a skos:Concept ;
+  skos:notation "𛂇", "U+1B087" ;
+  skos:prefLabel "𛂇"@ja ;
+  km:kind "hentaigana" ;
+  km:parentKanji "丹" ;
+  km:modernForm "に" ;
+  skos:inScheme <https://kosekimegane.com/data> .
+km:U1B088 a skos:Concept ;
+  skos:notation "𛂈", "U+1B088" ;
+  skos:prefLabel "𛂈"@ja ;
+  km:kind "hentaigana" ;
+  km:parentKanji "二" ;
+  km:modernForm "に" ;
+  skos:inScheme <https://kosekimegane.com/data> .
+km:U1B089 a skos:Concept ;
+  skos:notation "𛂉", "U+1B089" ;
+  skos:prefLabel "𛂉"@ja ;
+  km:kind "hentaigana" ;
+  km:parentKanji "仁" ;
+  km:modernForm "に" ;
+  skos:inScheme <https://kosekimegane.com/data> .
+km:U1B08A a skos:Concept ;
+  skos:notation "𛂊", "U+1B08A" ;
+  skos:prefLabel "𛂊"@ja ;
+  km:kind "hentaigana" ;
+  km:parentKanji "兒" ;
+  km:modernForm "に" ;
+  skos:inScheme <https://kosekimegane.com/data> .
+km:U1B08B a skos:Concept ;
+  skos:notation "𛂋", "U+1B08B" ;
+  skos:prefLabel "𛂋"@ja ;
+  km:kind "hentaigana" ;
+  km:parentKanji "爾" ;
+  km:modernForm "に" ;
+  skos:inScheme <https://kosekimegane.com/data> .
+km:U1B08C a skos:Concept ;
+  skos:notation "𛂌", "U+1B08C" ;
+  skos:prefLabel "𛂌"@ja ;
+  km:kind "hentaigana" ;
+  km:parentKanji "爾" ;
+  km:modernForm "に" ;
+  skos:inScheme <https://kosekimegane.com/data> .
+km:U1B08D a skos:Concept ;
+  skos:notation "𛂍", "U+1B08D" ;
+  skos:prefLabel "𛂍"@ja ;
+  km:kind "hentaigana" ;
+  km:parentKanji "耳" ;
+  km:modernForm "に" ;
+  skos:inScheme <https://kosekimegane.com/data> .
+km:U1B08E a skos:Concept ;
+  skos:notation "𛂎", "U+1B08E" ;
+  skos:prefLabel "𛂎"@ja ;
+  km:kind "hentaigana" ;
+  km:parentKanji "而" ;
+  km:modernForm "に", "て" ;
+  skos:inScheme <https://kosekimegane.com/data> .
+km:U1B08F a skos:Concept ;
+  skos:notation "𛂏", "U+1B08F" ;
+  skos:prefLabel "𛂏"@ja ;
+  km:kind "hentaigana" ;
+  km:parentKanji "努" ;
+  km:modernForm "ぬ" ;
+  skos:inScheme <https://kosekimegane.com/data> .
+km:U1B090 a skos:Concept ;
+  skos:notation "𛂐", "U+1B090" ;
+  skos:prefLabel "𛂐"@ja ;
+  km:kind "hentaigana" ;
+  km:parentKanji "奴" ;
+  km:modernForm "ぬ" ;
+  skos:inScheme <https://kosekimegane.com/data> .
+km:U1B091 a skos:Concept ;
+  skos:notation "𛂑", "U+1B091" ;
+  skos:prefLabel "𛂑"@ja ;
+  km:kind "hentaigana" ;
+  km:parentKanji "怒" ;
+  km:modernForm "ぬ" ;
+  skos:inScheme <https://kosekimegane.com/data> .
+km:U1B092 a skos:Concept ;
+  skos:notation "𛂒", "U+1B092" ;
+  skos:prefLabel "𛂒"@ja ;
+  km:kind "hentaigana" ;
+  km:parentKanji "年" ;
+  km:modernForm "ね" ;
+  skos:inScheme <https://kosekimegane.com/data> .
+km:U1B093 a skos:Concept ;
+  skos:notation "𛂓", "U+1B093" ;
+  skos:prefLabel "𛂓"@ja ;
+  km:kind "hentaigana" ;
+  km:parentKanji "年" ;
+  km:modernForm "ね" ;
+  skos:inScheme <https://kosekimegane.com/data> .
+km:U1B094 a skos:Concept ;
+  skos:notation "𛂔", "U+1B094" ;
+  skos:prefLabel "𛂔"@ja ;
+  km:kind "hentaigana" ;
+  km:parentKanji "年" ;
+  km:modernForm "ね" ;
+  skos:inScheme <https://kosekimegane.com/data> .
+km:U1B095 a skos:Concept ;
+  skos:notation "𛂕", "U+1B095" ;
+  skos:prefLabel "𛂕"@ja ;
+  km:kind "hentaigana" ;
+  km:parentKanji "根" ;
+  km:modernForm "ね" ;
+  skos:inScheme <https://kosekimegane.com/data> .
+km:U1B096 a skos:Concept ;
+  skos:notation "𛂖", "U+1B096" ;
+  skos:prefLabel "𛂖"@ja ;
+  km:kind "hentaigana" ;
+  km:parentKanji "熱" ;
+  km:modernForm "ね" ;
+  skos:inScheme <https://kosekimegane.com/data> .
+km:U1B097 a skos:Concept ;
+  skos:notation "𛂗", "U+1B097" ;
+  skos:prefLabel "𛂗"@ja ;
+  km:kind "hentaigana" ;
+  km:parentKanji "禰" ;
+  km:modernForm "ね" ;
+  skos:inScheme <https://kosekimegane.com/data> .
+km:U1B098 a skos:Concept ;
+  skos:notation "𛂘", "U+1B098" ;
+  skos:prefLabel "𛂘"@ja ;
+  km:kind "hentaigana" ;
+  km:parentKanji "子" ;
+  km:modernForm "ね", "こ" ;
+  skos:inScheme <https://kosekimegane.com/data> .
+km:U1B099 a skos:Concept ;
+  skos:notation "𛂙", "U+1B099" ;
+  skos:prefLabel "𛂙"@ja ;
+  km:kind "hentaigana" ;
+  km:parentKanji "乃" ;
+  km:modernForm "の" ;
+  skos:inScheme <https://kosekimegane.com/data> .
+km:U1B09A a skos:Concept ;
+  skos:notation "𛂚", "U+1B09A" ;
+  skos:prefLabel "𛂚"@ja ;
+  km:kind "hentaigana" ;
+  km:parentKanji "濃" ;
+  km:modernForm "の" ;
+  skos:inScheme <https://kosekimegane.com/data> .
+km:U1B09B a skos:Concept ;
+  skos:notation "𛂛", "U+1B09B" ;
+  skos:prefLabel "𛂛"@ja ;
+  km:kind "hentaigana" ;
+  km:parentKanji "能" ;
+  km:modernForm "の" ;
+  skos:inScheme <https://kosekimegane.com/data> .
+km:U1B09C a skos:Concept ;
+  skos:notation "𛂜", "U+1B09C" ;
+  skos:prefLabel "𛂜"@ja ;
+  km:kind "hentaigana" ;
+  km:parentKanji "能" ;
+  km:modernForm "の" ;
+  skos:inScheme <https://kosekimegane.com/data> .
+km:U1B09D a skos:Concept ;
+  skos:notation "𛂝", "U+1B09D" ;
+  skos:prefLabel "𛂝"@ja ;
+  km:kind "hentaigana" ;
+  km:parentKanji "農" ;
+  km:modernForm "の" ;
+  skos:inScheme <https://kosekimegane.com/data> .
+km:U1B09E a skos:Concept ;
+  skos:notation "𛂞", "U+1B09E" ;
+  skos:prefLabel "𛂞"@ja ;
+  km:kind "hentaigana" ;
+  km:parentKanji "八" ;
+  km:modernForm "は" ;
+  skos:inScheme <https://kosekimegane.com/data> .
+km:U1B09F a skos:Concept ;
+  skos:notation "𛂟", "U+1B09F" ;
+  skos:prefLabel "𛂟"@ja ;
+  km:kind "hentaigana" ;
+  km:parentKanji "半" ;
+  km:modernForm "は" ;
+  skos:inScheme <https://kosekimegane.com/data> .
+km:U1B0A0 a skos:Concept ;
+  skos:notation "𛂠", "U+1B0A0" ;
+  skos:prefLabel "𛂠"@ja ;
+  km:kind "hentaigana" ;
+  km:parentKanji "婆" ;
+  km:modernForm "は" ;
+  skos:inScheme <https://kosekimegane.com/data> .
+km:U1B0A1 a skos:Concept ;
+  skos:notation "𛂡", "U+1B0A1" ;
+  skos:prefLabel "𛂡"@ja ;
+  km:kind "hentaigana" ;
+  km:parentKanji "波" ;
+  km:modernForm "は" ;
+  skos:inScheme <https://kosekimegane.com/data> .
+km:U1B0A2 a skos:Concept ;
+  skos:notation "𛂢", "U+1B0A2" ;
+  skos:prefLabel "𛂢"@ja ;
+  km:kind "hentaigana" ;
+  km:parentKanji "盤" ;
+  km:modernForm "は" ;
+  skos:inScheme <https://kosekimegane.com/data> .
+km:U1B0A3 a skos:Concept ;
+  skos:notation "𛂣", "U+1B0A3" ;
+  skos:prefLabel "𛂣"@ja ;
+  km:kind "hentaigana" ;
+  km:parentKanji "盤" ;
+  km:modernForm "は" ;
+  skos:inScheme <https://kosekimegane.com/data> .
+km:U1B0A4 a skos:Concept ;
+  skos:notation "𛂤", "U+1B0A4" ;
+  skos:prefLabel "𛂤"@ja ;
+  km:kind "hentaigana" ;
+  km:parentKanji "破" ;
+  km:modernForm "は" ;
+  skos:inScheme <https://kosekimegane.com/data> .
+km:U1B0A5 a skos:Concept ;
+  skos:notation "𛂥", "U+1B0A5" ;
+  skos:prefLabel "𛂥"@ja ;
+  km:kind "hentaigana" ;
+  km:parentKanji "者" ;
+  km:modernForm "は" ;
+  skos:inScheme <https://kosekimegane.com/data> .
+km:U1B0A6 a skos:Concept ;
+  skos:notation "𛂦", "U+1B0A6" ;
+  skos:prefLabel "𛂦"@ja ;
+  km:kind "hentaigana" ;
+  km:parentKanji "者" ;
+  km:modernForm "は" ;
+  skos:inScheme <https://kosekimegane.com/data> .
+km:U1B0A7 a skos:Concept ;
+  skos:notation "𛂧", "U+1B0A7" ;
+  skos:prefLabel "𛂧"@ja ;
+  km:kind "hentaigana" ;
+  km:parentKanji "葉" ;
+  km:modernForm "は" ;
+  skos:inScheme <https://kosekimegane.com/data> .
+km:U1B0A8 a skos:Concept ;
+  skos:notation "𛂨", "U+1B0A8" ;
+  skos:prefLabel "𛂨"@ja ;
+  km:kind "hentaigana" ;
+  km:parentKanji "頗" ;
+  km:modernForm "は" ;
+  skos:inScheme <https://kosekimegane.com/data> .
+km:U1B0A9 a skos:Concept ;
+  skos:notation "𛂩", "U+1B0A9" ;
+  skos:prefLabel "𛂩"@ja ;
+  km:kind "hentaigana" ;
+  km:parentKanji "悲" ;
+  km:modernForm "ひ" ;
+  skos:inScheme <https://kosekimegane.com/data> .
+km:U1B0AA a skos:Concept ;
+  skos:notation "𛂪", "U+1B0AA" ;
+  skos:prefLabel "𛂪"@ja ;
+  km:kind "hentaigana" ;
+  km:parentKanji "日" ;
+  km:modernForm "ひ" ;
+  skos:inScheme <https://kosekimegane.com/data> .
+km:U1B0AB a skos:Concept ;
+  skos:notation "𛂫", "U+1B0AB" ;
+  skos:prefLabel "𛂫"@ja ;
+  km:kind "hentaigana" ;
+  km:parentKanji "比" ;
+  km:modernForm "ひ" ;
+  skos:inScheme <https://kosekimegane.com/data> .
+km:U1B0AC a skos:Concept ;
+  skos:notation "𛂬", "U+1B0AC" ;
+  skos:prefLabel "𛂬"@ja ;
+  km:kind "hentaigana" ;
+  km:parentKanji "避" ;
+  km:modernForm "ひ" ;
+  skos:inScheme <https://kosekimegane.com/data> .
+km:U1B0AD a skos:Concept ;
+  skos:notation "𛂭", "U+1B0AD" ;
+  skos:prefLabel "𛂭"@ja ;
+  km:kind "hentaigana" ;
+  km:parentKanji "非" ;
+  km:modernForm "ひ" ;
+  skos:inScheme <https://kosekimegane.com/data> .
+km:U1B0AE a skos:Concept ;
+  skos:notation "𛂮", "U+1B0AE" ;
+  skos:prefLabel "𛂮"@ja ;
+  km:kind "hentaigana" ;
+  km:parentKanji "飛" ;
+  km:modernForm "ひ" ;
+  skos:inScheme <https://kosekimegane.com/data> .
+km:U1B0AF a skos:Concept ;
+  skos:notation "𛂯", "U+1B0AF" ;
+  skos:prefLabel "𛂯"@ja ;
+  km:kind "hentaigana" ;
+  km:parentKanji "飛" ;
+  km:modernForm "ひ" ;
+  skos:inScheme <https://kosekimegane.com/data> .
+km:U1B0B0 a skos:Concept ;
+  skos:notation "𛂰", "U+1B0B0" ;
+  skos:prefLabel "𛂰"@ja ;
+  km:kind "hentaigana" ;
+  km:parentKanji "不" ;
+  km:modernForm "ふ" ;
+  skos:inScheme <https://kosekimegane.com/data> .
+km:U1B0B1 a skos:Concept ;
+  skos:notation "𛂱", "U+1B0B1" ;
+  skos:prefLabel "𛂱"@ja ;
+  km:kind "hentaigana" ;
+  km:parentKanji "婦" ;
+  km:modernForm "ふ" ;
+  skos:inScheme <https://kosekimegane.com/data> .
+km:U1B0B2 a skos:Concept ;
+  skos:notation "𛂲", "U+1B0B2" ;
+  skos:prefLabel "𛂲"@ja ;
+  km:kind "hentaigana" ;
+  km:parentKanji "布" ;
+  km:modernForm "ふ" ;
+  skos:inScheme <https://kosekimegane.com/data> .
+km:U1B0B3 a skos:Concept ;
+  skos:notation "𛂳", "U+1B0B3" ;
+  skos:prefLabel "𛂳"@ja ;
+  km:kind "hentaigana" ;
+  km:parentKanji "倍" ;
+  km:modernForm "へ" ;
+  skos:inScheme <https://kosekimegane.com/data> .
+km:U1B0B4 a skos:Concept ;
+  skos:notation "𛂴", "U+1B0B4" ;
+  skos:prefLabel "𛂴"@ja ;
+  km:kind "hentaigana" ;
+  km:parentKanji "弊" ;
+  km:modernForm "へ" ;
+  skos:inScheme <https://kosekimegane.com/data> .
+km:U1B0B5 a skos:Concept ;
+  skos:notation "𛂵", "U+1B0B5" ;
+  skos:prefLabel "𛂵"@ja ;
+  km:kind "hentaigana" ;
+  km:parentKanji "弊" ;
+  km:modernForm "へ" ;
+  skos:inScheme <https://kosekimegane.com/data> .
+km:U1B0B6 a skos:Concept ;
+  skos:notation "𛂶", "U+1B0B6" ;
+  skos:prefLabel "𛂶"@ja ;
+  km:kind "hentaigana" ;
+  km:parentKanji "遍" ;
+  km:modernForm "へ" ;
+  skos:inScheme <https://kosekimegane.com/data> .
+km:U1B0B7 a skos:Concept ;
+  skos:notation "𛂷", "U+1B0B7" ;
+  skos:prefLabel "𛂷"@ja ;
+  km:kind "hentaigana" ;
+  km:parentKanji "邊" ;
+  km:modernForm "へ" ;
+  skos:inScheme <https://kosekimegane.com/data> .
+km:U1B0B8 a skos:Concept ;
+  skos:notation "𛂸", "U+1B0B8" ;
+  skos:prefLabel "𛂸"@ja ;
+  km:kind "hentaigana" ;
+  km:parentKanji "邊" ;
+  km:modernForm "へ" ;
+  skos:inScheme <https://kosekimegane.com/data> .
+km:U1B0B9 a skos:Concept ;
+  skos:notation "𛂹", "U+1B0B9" ;
+  skos:prefLabel "𛂹"@ja ;
+  km:kind "hentaigana" ;
+  km:parentKanji "部" ;
+  km:modernForm "へ" ;
+  skos:inScheme <https://kosekimegane.com/data> .
+km:U1B0BA a skos:Concept ;
+  skos:notation "𛂺", "U+1B0BA" ;
+  skos:prefLabel "𛂺"@ja ;
+  km:kind "hentaigana" ;
+  km:parentKanji "保" ;
+  km:modernForm "ほ" ;
+  skos:inScheme <https://kosekimegane.com/data> .
+km:U1B0BB a skos:Concept ;
+  skos:notation "𛂻", "U+1B0BB" ;
+  skos:prefLabel "𛂻"@ja ;
+  km:kind "hentaigana" ;
+  km:parentKanji "保" ;
+  km:modernForm "ほ" ;
+  skos:inScheme <https://kosekimegane.com/data> .
+km:U1B0BC a skos:Concept ;
+  skos:notation "𛂼", "U+1B0BC" ;
+  skos:prefLabel "𛂼"@ja ;
+  km:kind "hentaigana" ;
+  km:parentKanji "報" ;
+  km:modernForm "ほ" ;
+  skos:inScheme <https://kosekimegane.com/data> .
+km:U1B0BD a skos:Concept ;
+  skos:notation "𛂽", "U+1B0BD" ;
+  skos:prefLabel "𛂽"@ja ;
+  km:kind "hentaigana" ;
+  km:parentKanji "奉" ;
+  km:modernForm "ほ" ;
+  skos:inScheme <https://kosekimegane.com/data> .
+km:U1B0BE a skos:Concept ;
+  skos:notation "𛂾", "U+1B0BE" ;
+  skos:prefLabel "𛂾"@ja ;
+  km:kind "hentaigana" ;
+  km:parentKanji "寶" ;
+  km:modernForm "ほ" ;
+  skos:inScheme <https://kosekimegane.com/data> .
+km:U1B0BF a skos:Concept ;
+  skos:notation "𛂿", "U+1B0BF" ;
+  skos:prefLabel "𛂿"@ja ;
+  km:kind "hentaigana" ;
+  km:parentKanji "本" ;
+  km:modernForm "ほ" ;
+  skos:inScheme <https://kosekimegane.com/data> .
+km:U1B0C0 a skos:Concept ;
+  skos:notation "𛃀", "U+1B0C0" ;
+  skos:prefLabel "𛃀"@ja ;
+  km:kind "hentaigana" ;
+  km:parentKanji "本" ;
+  km:modernForm "ほ" ;
+  skos:inScheme <https://kosekimegane.com/data> .
+km:U1B0C1 a skos:Concept ;
+  skos:notation "𛃁", "U+1B0C1" ;
+  skos:prefLabel "𛃁"@ja ;
+  km:kind "hentaigana" ;
+  km:parentKanji "豊" ;
+  km:modernForm "ほ" ;
+  skos:inScheme <https://kosekimegane.com/data> .
+km:U1B0C2 a skos:Concept ;
+  skos:notation "𛃂", "U+1B0C2" ;
+  skos:prefLabel "𛃂"@ja ;
+  km:kind "hentaigana" ;
+  km:parentKanji "万" ;
+  km:modernForm "ま" ;
+  skos:inScheme <https://kosekimegane.com/data> .
+km:U1B0C3 a skos:Concept ;
+  skos:notation "𛃃", "U+1B0C3" ;
+  skos:prefLabel "𛃃"@ja ;
+  km:kind "hentaigana" ;
+  km:parentKanji "末" ;
+  km:modernForm "ま" ;
+  skos:inScheme <https://kosekimegane.com/data> .
+km:U1B0C4 a skos:Concept ;
+  skos:notation "𛃄", "U+1B0C4" ;
+  skos:prefLabel "𛃄"@ja ;
+  km:kind "hentaigana" ;
+  km:parentKanji "末" ;
+  km:modernForm "ま" ;
+  skos:inScheme <https://kosekimegane.com/data> .
+km:U1B0C5 a skos:Concept ;
+  skos:notation "𛃅", "U+1B0C5" ;
+  skos:prefLabel "𛃅"@ja ;
+  km:kind "hentaigana" ;
+  km:parentKanji "滿" ;
+  km:modernForm "ま" ;
+  skos:inScheme <https://kosekimegane.com/data> .
+km:U1B0C6 a skos:Concept ;
+  skos:notation "𛃆", "U+1B0C6" ;
+  skos:prefLabel "𛃆"@ja ;
+  km:kind "hentaigana" ;
+  km:parentKanji "滿" ;
+  km:modernForm "ま" ;
+  skos:inScheme <https://kosekimegane.com/data> .
+km:U1B0C7 a skos:Concept ;
+  skos:notation "𛃇", "U+1B0C7" ;
+  skos:prefLabel "𛃇"@ja ;
+  km:kind "hentaigana" ;
+  km:parentKanji "萬" ;
+  km:modernForm "ま" ;
+  skos:inScheme <https://kosekimegane.com/data> .
+km:U1B0C8 a skos:Concept ;
+  skos:notation "𛃈", "U+1B0C8" ;
+  skos:prefLabel "𛃈"@ja ;
+  km:kind "hentaigana" ;
+  km:parentKanji "麻" ;
+  km:modernForm "ま" ;
+  skos:inScheme <https://kosekimegane.com/data> .
+km:U1B0C9 a skos:Concept ;
+  skos:notation "𛃉", "U+1B0C9" ;
+  skos:prefLabel "𛃉"@ja ;
+  km:kind "hentaigana" ;
+  km:parentKanji "三" ;
+  km:modernForm "み" ;
+  skos:inScheme <https://kosekimegane.com/data> .
+km:U1B0CA a skos:Concept ;
+  skos:notation "𛃊", "U+1B0CA" ;
+  skos:prefLabel "𛃊"@ja ;
+  km:kind "hentaigana" ;
+  km:parentKanji "微" ;
+  km:modernForm "み" ;
+  skos:inScheme <https://kosekimegane.com/data> .
+km:U1B0CB a skos:Concept ;
+  skos:notation "𛃋", "U+1B0CB" ;
+  skos:prefLabel "𛃋"@ja ;
+  km:kind "hentaigana" ;
+  km:parentKanji "美" ;
+  km:modernForm "み" ;
+  skos:inScheme <https://kosekimegane.com/data> .
+km:U1B0CC a skos:Concept ;
+  skos:notation "𛃌", "U+1B0CC" ;
+  skos:prefLabel "𛃌"@ja ;
+  km:kind "hentaigana" ;
+  km:parentKanji "美" ;
+  km:modernForm "み" ;
+  skos:inScheme <https://kosekimegane.com/data> .
+km:U1B0CD a skos:Concept ;
+  skos:notation "𛃍", "U+1B0CD" ;
+  skos:prefLabel "𛃍"@ja ;
+  km:kind "hentaigana" ;
+  km:parentKanji "美" ;
+  km:modernForm "み" ;
+  skos:inScheme <https://kosekimegane.com/data> .
+km:U1B0CE a skos:Concept ;
+  skos:notation "𛃎", "U+1B0CE" ;
+  skos:prefLabel "𛃎"@ja ;
+  km:kind "hentaigana" ;
+  km:parentKanji "見" ;
+  km:modernForm "み" ;
+  skos:inScheme <https://kosekimegane.com/data> .
+km:U1B0CF a skos:Concept ;
+  skos:notation "𛃏", "U+1B0CF" ;
+  skos:prefLabel "𛃏"@ja ;
+  km:kind "hentaigana" ;
+  km:parentKanji "身" ;
+  km:modernForm "み" ;
+  skos:inScheme <https://kosekimegane.com/data> .
+km:U1B0D0 a skos:Concept ;
+  skos:notation "𛃐", "U+1B0D0" ;
+  skos:prefLabel "𛃐"@ja ;
+  km:kind "hentaigana" ;
+  km:parentKanji "武" ;
+  km:modernForm "む" ;
+  skos:inScheme <https://kosekimegane.com/data> .
+km:U1B0D1 a skos:Concept ;
+  skos:notation "𛃑", "U+1B0D1" ;
+  skos:prefLabel "𛃑"@ja ;
+  km:kind "hentaigana" ;
+  km:parentKanji "無" ;
+  km:modernForm "む" ;
+  skos:inScheme <https://kosekimegane.com/data> .
+km:U1B0D2 a skos:Concept ;
+  skos:notation "𛃒", "U+1B0D2" ;
+  skos:prefLabel "𛃒"@ja ;
+  km:kind "hentaigana" ;
+  km:parentKanji "牟" ;
+  km:modernForm "む" ;
+  skos:inScheme <https://kosekimegane.com/data> .
+km:U1B0D3 a skos:Concept ;
+  skos:notation "𛃓", "U+1B0D3" ;
+  skos:prefLabel "𛃓"@ja ;
+  km:kind "hentaigana" ;
+  km:parentKanji "舞" ;
+  km:modernForm "む" ;
+  skos:inScheme <https://kosekimegane.com/data> .
+km:U1B0D4 a skos:Concept ;
+  skos:notation "𛃔", "U+1B0D4" ;
+  skos:prefLabel "𛃔"@ja ;
+  km:kind "hentaigana" ;
+  km:parentKanji "免" ;
+  km:modernForm "め" ;
+  skos:inScheme <https://kosekimegane.com/data> .
+km:U1B0D5 a skos:Concept ;
+  skos:notation "𛃕", "U+1B0D5" ;
+  skos:prefLabel "𛃕"@ja ;
+  km:kind "hentaigana" ;
+  km:parentKanji "面" ;
+  km:modernForm "め" ;
+  skos:inScheme <https://kosekimegane.com/data> .
+km:U1B0D6 a skos:Concept ;
+  skos:notation "𛃖", "U+1B0D6" ;
+  skos:prefLabel "𛃖"@ja ;
+  km:kind "hentaigana" ;
+  km:parentKanji "馬" ;
+  km:modernForm "め", "ま" ;
+  skos:inScheme <https://kosekimegane.com/data> .
+km:U1B0D7 a skos:Concept ;
+  skos:notation "𛃗", "U+1B0D7" ;
+  skos:prefLabel "𛃗"@ja ;
+  km:kind "hentaigana" ;
+  km:parentKanji "母" ;
+  km:modernForm "も" ;
+  skos:inScheme <https://kosekimegane.com/data> .
+km:U1B0D8 a skos:Concept ;
+  skos:notation "𛃘", "U+1B0D8" ;
+  skos:prefLabel "𛃘"@ja ;
+  km:kind "hentaigana" ;
+  km:parentKanji "毛" ;
+  km:modernForm "も" ;
+  skos:inScheme <https://kosekimegane.com/data> .
+km:U1B0D9 a skos:Concept ;
+  skos:notation "𛃙", "U+1B0D9" ;
+  skos:prefLabel "𛃙"@ja ;
+  km:kind "hentaigana" ;
+  km:parentKanji "毛" ;
+  km:modernForm "も" ;
+  skos:inScheme <https://kosekimegane.com/data> .
+km:U1B0DA a skos:Concept ;
+  skos:notation "𛃚", "U+1B0DA" ;
+  skos:prefLabel "𛃚"@ja ;
+  km:kind "hentaigana" ;
+  km:parentKanji "毛" ;
+  km:modernForm "も" ;
+  skos:inScheme <https://kosekimegane.com/data> .
+km:U1B0DB a skos:Concept ;
+  skos:notation "𛃛", "U+1B0DB" ;
+  skos:prefLabel "𛃛"@ja ;
+  km:kind "hentaigana" ;
+  km:parentKanji "茂" ;
+  km:modernForm "も" ;
+  skos:inScheme <https://kosekimegane.com/data> .
+km:U1B0DC a skos:Concept ;
+  skos:notation "𛃜", "U+1B0DC" ;
+  skos:prefLabel "𛃜"@ja ;
+  km:kind "hentaigana" ;
+  km:parentKanji "裳" ;
+  km:modernForm "も" ;
+  skos:inScheme <https://kosekimegane.com/data> .
+km:U1B0DD a skos:Concept ;
+  skos:notation "𛃝", "U+1B0DD" ;
+  skos:prefLabel "𛃝"@ja ;
+  km:kind "hentaigana" ;
+  km:parentKanji "也" ;
+  km:modernForm "や" ;
+  skos:inScheme <https://kosekimegane.com/data> .
+km:U1B0DE a skos:Concept ;
+  skos:notation "𛃞", "U+1B0DE" ;
+  skos:prefLabel "𛃞"@ja ;
+  km:kind "hentaigana" ;
+  km:parentKanji "也" ;
+  km:modernForm "や" ;
+  skos:inScheme <https://kosekimegane.com/data> .
+km:U1B0DF a skos:Concept ;
+  skos:notation "𛃟", "U+1B0DF" ;
+  skos:prefLabel "𛃟"@ja ;
+  km:kind "hentaigana" ;
+  km:parentKanji "屋" ;
+  km:modernForm "や" ;
+  skos:inScheme <https://kosekimegane.com/data> .
+km:U1B0E0 a skos:Concept ;
+  skos:notation "𛃠", "U+1B0E0" ;
+  skos:prefLabel "𛃠"@ja ;
+  km:kind "hentaigana" ;
+  km:parentKanji "耶" ;
+  km:modernForm "や" ;
+  skos:inScheme <https://kosekimegane.com/data> .
+km:U1B0E1 a skos:Concept ;
+  skos:notation "𛃡", "U+1B0E1" ;
+  skos:prefLabel "𛃡"@ja ;
+  km:kind "hentaigana" ;
+  km:parentKanji "耶" ;
+  km:modernForm "や" ;
+  skos:inScheme <https://kosekimegane.com/data> .
+km:U1B0E2 a skos:Concept ;
+  skos:notation "𛃢", "U+1B0E2" ;
+  skos:prefLabel "𛃢"@ja ;
+  km:kind "hentaigana" ;
+  km:parentKanji "夜" ;
+  km:modernForm "や", "よ" ;
+  skos:inScheme <https://kosekimegane.com/data> .
+km:U1B0E3 a skos:Concept ;
+  skos:notation "𛃣", "U+1B0E3" ;
+  skos:prefLabel "𛃣"@ja ;
+  km:kind "hentaigana" ;
+  km:parentKanji "游" ;
+  km:modernForm "ゆ" ;
+  skos:inScheme <https://kosekimegane.com/data> .
+km:U1B0E4 a skos:Concept ;
+  skos:notation "𛃤", "U+1B0E4" ;
+  skos:prefLabel "𛃤"@ja ;
+  km:kind "hentaigana" ;
+  km:parentKanji "由" ;
+  km:modernForm "ゆ" ;
+  skos:inScheme <https://kosekimegane.com/data> .
+km:U1B0E5 a skos:Concept ;
+  skos:notation "𛃥", "U+1B0E5" ;
+  skos:prefLabel "𛃥"@ja ;
+  km:kind "hentaigana" ;
+  km:parentKanji "由" ;
+  km:modernForm "ゆ" ;
+  skos:inScheme <https://kosekimegane.com/data> .
+km:U1B0E6 a skos:Concept ;
+  skos:notation "𛃦", "U+1B0E6" ;
+  skos:prefLabel "𛃦"@ja ;
+  km:kind "hentaigana" ;
+  km:parentKanji "遊" ;
+  km:modernForm "ゆ" ;
+  skos:inScheme <https://kosekimegane.com/data> .
+km:U1B0E7 a skos:Concept ;
+  skos:notation "𛃧", "U+1B0E7" ;
+  skos:prefLabel "𛃧"@ja ;
+  km:kind "hentaigana" ;
+  km:parentKanji "代" ;
+  km:modernForm "よ" ;
+  skos:inScheme <https://kosekimegane.com/data> .
+km:U1B0E8 a skos:Concept ;
+  skos:notation "𛃨", "U+1B0E8" ;
+  skos:prefLabel "𛃨"@ja ;
+  km:kind "hentaigana" ;
+  km:parentKanji "余" ;
+  km:modernForm "よ" ;
+  skos:inScheme <https://kosekimegane.com/data> .
+km:U1B0E9 a skos:Concept ;
+  skos:notation "𛃩", "U+1B0E9" ;
+  skos:prefLabel "𛃩"@ja ;
+  km:kind "hentaigana" ;
+  km:parentKanji "與" ;
+  km:modernForm "よ" ;
+  skos:inScheme <https://kosekimegane.com/data> .
+km:U1B0EA a skos:Concept ;
+  skos:notation "𛃪", "U+1B0EA" ;
+  skos:prefLabel "𛃪"@ja ;
+  km:kind "hentaigana" ;
+  km:parentKanji "與" ;
+  km:modernForm "よ" ;
+  skos:inScheme <https://kosekimegane.com/data> .
+km:U1B0EB a skos:Concept ;
+  skos:notation "𛃫", "U+1B0EB" ;
+  skos:prefLabel "𛃫"@ja ;
+  km:kind "hentaigana" ;
+  km:parentKanji "與" ;
+  km:modernForm "よ" ;
+  skos:inScheme <https://kosekimegane.com/data> .
+km:U1B0EC a skos:Concept ;
+  skos:notation "𛃬", "U+1B0EC" ;
+  skos:prefLabel "𛃬"@ja ;
+  km:kind "hentaigana" ;
+  km:parentKanji "餘" ;
+  km:modernForm "よ" ;
+  skos:inScheme <https://kosekimegane.com/data> .
+km:U1B0ED a skos:Concept ;
+  skos:notation "𛃭", "U+1B0ED" ;
+  skos:prefLabel "𛃭"@ja ;
+  km:kind "hentaigana" ;
+  km:parentKanji "羅" ;
+  km:modernForm "ら" ;
+  skos:inScheme <https://kosekimegane.com/data> .
+km:U1B0EE a skos:Concept ;
+  skos:notation "𛃮", "U+1B0EE" ;
+  skos:prefLabel "𛃮"@ja ;
+  km:kind "hentaigana" ;
+  km:parentKanji "良" ;
+  km:modernForm "ら" ;
+  skos:inScheme <https://kosekimegane.com/data> .
+km:U1B0EF a skos:Concept ;
+  skos:notation "𛃯", "U+1B0EF" ;
+  skos:prefLabel "𛃯"@ja ;
+  km:kind "hentaigana" ;
+  km:parentKanji "良" ;
+  km:modernForm "ら" ;
+  skos:inScheme <https://kosekimegane.com/data> .
+km:U1B0F0 a skos:Concept ;
+  skos:notation "𛃰", "U+1B0F0" ;
+  skos:prefLabel "𛃰"@ja ;
+  km:kind "hentaigana" ;
+  km:parentKanji "良" ;
+  km:modernForm "ら" ;
+  skos:inScheme <https://kosekimegane.com/data> .
+km:U1B0F1 a skos:Concept ;
+  skos:notation "𛃱", "U+1B0F1" ;
+  skos:prefLabel "𛃱"@ja ;
+  km:kind "hentaigana" ;
+  km:parentKanji "利" ;
+  km:modernForm "り" ;
+  skos:inScheme <https://kosekimegane.com/data> .
+km:U1B0F2 a skos:Concept ;
+  skos:notation "𛃲", "U+1B0F2" ;
+  skos:prefLabel "𛃲"@ja ;
+  km:kind "hentaigana" ;
+  km:parentKanji "利" ;
+  km:modernForm "り" ;
+  skos:inScheme <https://kosekimegane.com/data> .
+km:U1B0F3 a skos:Concept ;
+  skos:notation "𛃳", "U+1B0F3" ;
+  skos:prefLabel "𛃳"@ja ;
+  km:kind "hentaigana" ;
+  km:parentKanji "李" ;
+  km:modernForm "り" ;
+  skos:inScheme <https://kosekimegane.com/data> .
+km:U1B0F4 a skos:Concept ;
+  skos:notation "𛃴", "U+1B0F4" ;
+  skos:prefLabel "𛃴"@ja ;
+  km:kind "hentaigana" ;
+  km:parentKanji "梨" ;
+  km:modernForm "り" ;
+  skos:inScheme <https://kosekimegane.com/data> .
+km:U1B0F5 a skos:Concept ;
+  skos:notation "𛃵", "U+1B0F5" ;
+  skos:prefLabel "𛃵"@ja ;
+  km:kind "hentaigana" ;
+  km:parentKanji "理" ;
+  km:modernForm "り" ;
+  skos:inScheme <https://kosekimegane.com/data> .
+km:U1B0F6 a skos:Concept ;
+  skos:notation "𛃶", "U+1B0F6" ;
+  skos:prefLabel "𛃶"@ja ;
+  km:kind "hentaigana" ;
+  km:parentKanji "里" ;
+  km:modernForm "り" ;
+  skos:inScheme <https://kosekimegane.com/data> .
+km:U1B0F7 a skos:Concept ;
+  skos:notation "𛃷", "U+1B0F7" ;
+  skos:prefLabel "𛃷"@ja ;
+  km:kind "hentaigana" ;
+  km:parentKanji "離" ;
+  km:modernForm "り" ;
+  skos:inScheme <https://kosekimegane.com/data> .
+km:U1B0F8 a skos:Concept ;
+  skos:notation "𛃸", "U+1B0F8" ;
+  skos:prefLabel "𛃸"@ja ;
+  km:kind "hentaigana" ;
+  km:parentKanji "流" ;
+  km:modernForm "る" ;
+  skos:inScheme <https://kosekimegane.com/data> .
+km:U1B0F9 a skos:Concept ;
+  skos:notation "𛃹", "U+1B0F9" ;
+  skos:prefLabel "𛃹"@ja ;
+  km:kind "hentaigana" ;
+  km:parentKanji "留" ;
+  km:modernForm "る" ;
+  skos:inScheme <https://kosekimegane.com/data> .
+km:U1B0FA a skos:Concept ;
+  skos:notation "𛃺", "U+1B0FA" ;
+  skos:prefLabel "𛃺"@ja ;
+  km:kind "hentaigana" ;
+  km:parentKanji "留" ;
+  km:modernForm "る" ;
+  skos:inScheme <https://kosekimegane.com/data> .
+km:U1B0FB a skos:Concept ;
+  skos:notation "𛃻", "U+1B0FB" ;
+  skos:prefLabel "𛃻"@ja ;
+  km:kind "hentaigana" ;
+  km:parentKanji "留" ;
+  km:modernForm "る" ;
+  skos:inScheme <https://kosekimegane.com/data> .
+km:U1B0FC a skos:Concept ;
+  skos:notation "𛃼", "U+1B0FC" ;
+  skos:prefLabel "𛃼"@ja ;
+  km:kind "hentaigana" ;
+  km:parentKanji "累" ;
+  km:modernForm "る" ;
+  skos:inScheme <https://kosekimegane.com/data> .
+km:U1B0FD a skos:Concept ;
+  skos:notation "𛃽", "U+1B0FD" ;
+  skos:prefLabel "𛃽"@ja ;
+  km:kind "hentaigana" ;
+  km:parentKanji "類" ;
+  km:modernForm "る" ;
+  skos:inScheme <https://kosekimegane.com/data> .
+km:U1B0FE a skos:Concept ;
+  skos:notation "𛃾", "U+1B0FE" ;
+  skos:prefLabel "𛃾"@ja ;
+  km:kind "hentaigana" ;
+  km:parentKanji "禮" ;
+  km:modernForm "れ" ;
+  skos:inScheme <https://kosekimegane.com/data> .
+km:U1B0FF a skos:Concept ;
+  skos:notation "𛃿", "U+1B0FF" ;
+  skos:prefLabel "𛃿"@ja ;
+  km:kind "hentaigana" ;
+  km:parentKanji "禮" ;
+  km:modernForm "れ" ;
+  skos:inScheme <https://kosekimegane.com/data> .
+km:U1B100 a skos:Concept ;
+  skos:notation "𛄀", "U+1B100" ;
+  skos:prefLabel "𛄀"@ja ;
+  km:kind "hentaigana" ;
+  km:parentKanji "連" ;
+  km:modernForm "れ" ;
+  skos:inScheme <https://kosekimegane.com/data> .
+km:U1B101 a skos:Concept ;
+  skos:notation "𛄁", "U+1B101" ;
+  skos:prefLabel "𛄁"@ja ;
+  km:kind "hentaigana" ;
+  km:parentKanji "麗" ;
+  km:modernForm "れ" ;
+  skos:inScheme <https://kosekimegane.com/data> .
+km:U1B102 a skos:Concept ;
+  skos:notation "𛄂", "U+1B102" ;
+  skos:prefLabel "𛄂"@ja ;
+  km:kind "hentaigana" ;
+  km:parentKanji "呂" ;
+  km:modernForm "ろ" ;
+  skos:inScheme <https://kosekimegane.com/data> .
+km:U1B103 a skos:Concept ;
+  skos:notation "𛄃", "U+1B103" ;
+  skos:prefLabel "𛄃"@ja ;
+  km:kind "hentaigana" ;
+  km:parentKanji "呂" ;
+  km:modernForm "ろ" ;
+  skos:inScheme <https://kosekimegane.com/data> .
+km:U1B104 a skos:Concept ;
+  skos:notation "𛄄", "U+1B104" ;
+  skos:prefLabel "𛄄"@ja ;
+  km:kind "hentaigana" ;
+  km:parentKanji "婁" ;
+  km:modernForm "ろ" ;
+  skos:inScheme <https://kosekimegane.com/data> .
+km:U1B105 a skos:Concept ;
+  skos:notation "𛄅", "U+1B105" ;
+  skos:prefLabel "𛄅"@ja ;
+  km:kind "hentaigana" ;
+  km:parentKanji "樓" ;
+  km:modernForm "ろ" ;
+  skos:inScheme <https://kosekimegane.com/data> .
+km:U1B106 a skos:Concept ;
+  skos:notation "𛄆", "U+1B106" ;
+  skos:prefLabel "𛄆"@ja ;
+  km:kind "hentaigana" ;
+  km:parentKanji "路" ;
+  km:modernForm "ろ" ;
+  skos:inScheme <https://kosekimegane.com/data> .
+km:U1B107 a skos:Concept ;
+  skos:notation "𛄇", "U+1B107" ;
+  skos:prefLabel "𛄇"@ja ;
+  km:kind "hentaigana" ;
+  km:parentKanji "露" ;
+  km:modernForm "ろ" ;
+  skos:inScheme <https://kosekimegane.com/data> .
+km:U1B108 a skos:Concept ;
+  skos:notation "𛄈", "U+1B108" ;
+  skos:prefLabel "𛄈"@ja ;
+  km:kind "hentaigana" ;
+  km:parentKanji "倭" ;
+  km:modernForm "わ" ;
+  skos:inScheme <https://kosekimegane.com/data> .
+km:U1B109 a skos:Concept ;
+  skos:notation "𛄉", "U+1B109" ;
+  skos:prefLabel "𛄉"@ja ;
+  km:kind "hentaigana" ;
+  km:parentKanji "和" ;
+  km:modernForm "わ" ;
+  skos:inScheme <https://kosekimegane.com/data> .
+km:U1B10A a skos:Concept ;
+  skos:notation "𛄊", "U+1B10A" ;
+  skos:prefLabel "𛄊"@ja ;
+  km:kind "hentaigana" ;
+  km:parentKanji "和" ;
+  km:modernForm "わ" ;
+  skos:inScheme <https://kosekimegane.com/data> .
+km:U1B10B a skos:Concept ;
+  skos:notation "𛄋", "U+1B10B" ;
+  skos:prefLabel "𛄋"@ja ;
+  km:kind "hentaigana" ;
+  km:parentKanji "王" ;
+  km:modernForm "わ" ;
+  skos:inScheme <https://kosekimegane.com/data> .
+km:U1B10C a skos:Concept ;
+  skos:notation "𛄌", "U+1B10C" ;
+  skos:prefLabel "𛄌"@ja ;
+  km:kind "hentaigana" ;
+  km:parentKanji "王" ;
+  km:modernForm "わ" ;
+  skos:inScheme <https://kosekimegane.com/data> .
+km:U1B10D a skos:Concept ;
+  skos:notation "𛄍", "U+1B10D" ;
+  skos:prefLabel "𛄍"@ja ;
+  km:kind "hentaigana" ;
+  km:parentKanji "井" ;
+  km:modernForm "ゐ" ;
+  skos:inScheme <https://kosekimegane.com/data> .
+km:U1B10E a skos:Concept ;
+  skos:notation "𛄎", "U+1B10E" ;
+  skos:prefLabel "𛄎"@ja ;
+  km:kind "hentaigana" ;
+  km:parentKanji "井" ;
+  km:modernForm "ゐ" ;
+  skos:inScheme <https://kosekimegane.com/data> .
+km:U1B10F a skos:Concept ;
+  skos:notation "𛄏", "U+1B10F" ;
+  skos:prefLabel "𛄏"@ja ;
+  km:kind "hentaigana" ;
+  km:parentKanji "居" ;
+  km:modernForm "ゐ" ;
+  skos:inScheme <https://kosekimegane.com/data> .
+km:U1B110 a skos:Concept ;
+  skos:notation "𛄐", "U+1B110" ;
+  skos:prefLabel "𛄐"@ja ;
+  km:kind "hentaigana" ;
+  km:parentKanji "爲" ;
+  km:modernForm "ゐ" ;
+  skos:inScheme <https://kosekimegane.com/data> .
+km:U1B111 a skos:Concept ;
+  skos:notation "𛄑", "U+1B111" ;
+  skos:prefLabel "𛄑"@ja ;
+  km:kind "hentaigana" ;
+  km:parentKanji "遺" ;
+  km:modernForm "ゐ" ;
+  skos:inScheme <https://kosekimegane.com/data> .
+km:U1B112 a skos:Concept ;
+  skos:notation "𛄒", "U+1B112" ;
+  skos:prefLabel "𛄒"@ja ;
+  km:kind "hentaigana" ;
+  km:parentKanji "惠" ;
+  km:modernForm "ゑ" ;
+  skos:inScheme <https://kosekimegane.com/data> .
+km:U1B113 a skos:Concept ;
+  skos:notation "𛄓", "U+1B113" ;
+  skos:prefLabel "𛄓"@ja ;
+  km:kind "hentaigana" ;
+  km:parentKanji "衞" ;
+  km:modernForm "ゑ" ;
+  skos:inScheme <https://kosekimegane.com/data> .
+km:U1B114 a skos:Concept ;
+  skos:notation "𛄔", "U+1B114" ;
+  skos:prefLabel "𛄔"@ja ;
+  km:kind "hentaigana" ;
+  km:parentKanji "衞" ;
+  km:modernForm "ゑ" ;
+  skos:inScheme <https://kosekimegane.com/data> .
+km:U1B115 a skos:Concept ;
+  skos:notation "𛄕", "U+1B115" ;
+  skos:prefLabel "𛄕"@ja ;
+  km:kind "hentaigana" ;
+  km:parentKanji "衞" ;
+  km:modernForm "ゑ" ;
+  skos:inScheme <https://kosekimegane.com/data> .
+km:U1B116 a skos:Concept ;
+  skos:notation "𛄖", "U+1B116" ;
+  skos:prefLabel "𛄖"@ja ;
+  km:kind "hentaigana" ;
+  km:parentKanji "乎" ;
+  km:modernForm "を" ;
+  skos:inScheme <https://kosekimegane.com/data> .
+km:U1B117 a skos:Concept ;
+  skos:notation "𛄗", "U+1B117" ;
+  skos:prefLabel "𛄗"@ja ;
+  km:kind "hentaigana" ;
+  km:parentKanji "乎" ;
+  km:modernForm "を" ;
+  skos:inScheme <https://kosekimegane.com/data> .
+km:U1B118 a skos:Concept ;
+  skos:notation "𛄘", "U+1B118" ;
+  skos:prefLabel "𛄘"@ja ;
+  km:kind "hentaigana" ;
+  km:parentKanji "尾" ;
+  km:modernForm "を" ;
+  skos:inScheme <https://kosekimegane.com/data> .
+km:U1B119 a skos:Concept ;
+  skos:notation "𛄙", "U+1B119" ;
+  skos:prefLabel "𛄙"@ja ;
+  km:kind "hentaigana" ;
+  km:parentKanji "緒" ;
+  km:modernForm "を" ;
+  skos:inScheme <https://kosekimegane.com/data> .
+km:U1B11A a skos:Concept ;
+  skos:notation "𛄚", "U+1B11A" ;
+  skos:prefLabel "𛄚"@ja ;
+  km:kind "hentaigana" ;
+  km:parentKanji "越" ;
+  km:modernForm "を" ;
+  skos:inScheme <https://kosekimegane.com/data> .
+km:U1B11B a skos:Concept ;
+  skos:notation "𛄛", "U+1B11B" ;
+  skos:prefLabel "𛄛"@ja ;
+  km:kind "hentaigana" ;
+  km:parentKanji "遠" ;
+  km:modernForm "を" ;
+  skos:inScheme <https://kosekimegane.com/data> .
+km:U1B11C a skos:Concept ;
+  skos:notation "𛄜", "U+1B11C" ;
+  skos:prefLabel "𛄜"@ja ;
+  km:kind "hentaigana" ;
+  km:parentKanji "遠" ;
+  km:modernForm "を" ;
+  skos:inScheme <https://kosekimegane.com/data> .
+km:U1B11D a skos:Concept ;
+  skos:notation "𛄝", "U+1B11D" ;
+  skos:prefLabel "𛄝"@ja ;
+  km:kind "hentaigana" ;
+  km:parentKanji "无" ;
+  km:modernForm "ん", "む", "も" ;
+  skos:inScheme <https://kosekimegane.com/data> .
+km:U1B11E a skos:Concept ;
+  skos:notation "𛄞", "U+1B11E" ;
+  skos:prefLabel "𛄞"@ja ;
+  km:kind "hentaigana" ;
+  km:parentKanji "无" ;
+  km:modernForm "ん", "む", "も" ;
+  skos:inScheme <https://kosekimegane.com/data> .
+km:parentKanji a rdf:Property ; rdfs:label "Kanji from which the kana was simplified"@en .
+km:yearOffset a rdf:Property ; rdfs:label "Number to add to the era year to get the Western year"@en .
+km:modernForm a rdf:Property ; rdfs:label "Modern character, kana or number"@en .
+km:kind a rdf:Property ; rdfs:label "Numeral, kanji or kana"@en .

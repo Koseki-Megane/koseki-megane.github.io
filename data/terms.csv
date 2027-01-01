@@ -1,0 +1,39 @@
+﻿id,term,reading,meaning_ja,meaning_en,guide,wikidata,match
+koseki,戸籍,こせき,家族の出生、結婚、死亡などを記録する、日本の公の記録,Japanese family register,https://kosekimegane.com/guide-tohon,Q2004750,exact
+jinshin-koseki,壬申戸籍,じんしんこせき,明治5年に作られた、全国で最初の戸籍。今は見られない,"First nationwide register, 1872. Closed to the public",https://kosekimegane.com/guide-yoshiki,Q11429522,exact
+kaisei-gen-koseki,改製原戸籍,かいせいげんこせき,新しい形に書き写す前の、古い戸籍,"Old version of a register, copied into a new format by law",https://kosekimegane.com/guide-kaisei,,
+koseki-no-fuhyo,戸籍の附票,こせきのふひょう,その戸籍に入っている間の、住所の記録,Record of addresses kept with a register,https://kosekimegane.com/guide-fuhyo,Q11496594,exact
+juminhyo,住民票,じゅうみんひょう,今の住所などの記録。住んでいる市区町村が作る,"Residence record, kept by the town where a person lives",https://kosekimegane.com/guide-fuhyo,Q6322322,exact
+honseki,本籍,ほんせき,戸籍が置かれている場所,Registered domicile: the place where the register is kept,https://kosekimegane.com/guide-honseki,Q96401459,exact
+koshu,戸主,こしゅ,昔の戸籍で、家の代表だった人,Head of household in the old registers,https://kosekimegane.com/guide-tsuzukigara,,
+zen-koshu,前戸主,ぜんこしゅ,前の戸主,Previous head of household,https://kosekimegane.com/guide-kaisei,,
+katoku-sozoku,家督相続,かとくそうぞく,昔の決まりで、次の戸主になること,Becoming the new head of household under the old law,https://kosekimegane.com/guide-katoku,Q1149315,related
+shussho,出生,しゅっしょう,生まれること,Birth,https://kosekimegane.com/guide-yomenai,,
+konin,婚姻,こんいん,結婚,Marriage,https://kosekimegane.com/guide-yomenai,Q8445,exact
+rikon,離婚,りこん,結婚をやめること,Divorce,https://kosekimegane.com/guide-batsu,Q93190,exact
+shibo,死亡,しぼう,亡くなること,Death,https://kosekimegane.com/guide-yomenai,,
+yoshi-engumi,養子縁組,ようしえんぐみ,血のつながりに関係なく、親子になること,Adoption,https://kosekimegane.com/guide-batsu,Q180472,exact
+bunke,分家,ぶんけ,家を出て、新しい家を作ること,Starting a separate household,https://kosekimegane.com/guide-batsu,Q4997736,related
+nyuseki,入籍,にゅうせき,その戸籍に入ること,Being entered in a register,https://kosekimegane.com/guide-batsu,,
+joseki,除籍,じょせき,その戸籍から抜けること,Being removed from a register,https://kosekimegane.com/guide-batsu,,
+fukuseki,復籍,ふくせき,元の戸籍に戻ること,Returning to a former register,https://kosekimegane.com/guide-batsu,,
+tenseki,轉籍,てんせき,本籍をほかの場所へ移すこと。今の字は「転籍」,Moving the registered domicile,https://kosekimegane.com/guide-yomenai,,
+todokede,届出,とどけで,家族などが役所に知らせること,Report made to the office by the family,https://kosekimegane.com/guide-yomenai,,
+uketsuke,受附,うけつけ,役所が受け取ること,Receipt by the office,https://kosekimegane.com/guide-yomenai,,
+chonan,長男,ちょうなん,その父母の、一番目の男の子,Eldest son,https://kosekimegane.com/guide-tsuzukigara,,
+chojo,長女,ちょうじょ,その父母の、一番目の女の子,Eldest daughter,https://kosekimegane.com/guide-tsuzukigara,,
+jinan,二男,じなん,その父母の、二番目の男の子,Second son,https://kosekimegane.com/guide-tsuzukigara,,
+jijo,二女,じじょ,その父母の、二番目の女の子,Second daughter,https://kosekimegane.com/guide-tsuzukigara,,
+yome,婦,よめ,息子などの妻,Son’s wife,https://kosekimegane.com/guide-tsuzukigara,,
+mago,孫,まご,子の子,Grandchild,https://kosekimegane.com/guide-tsuzukigara,,
+himago,曾孫,ひまご,孫の子,Great-grandchild,https://kosekimegane.com/guide-tsuzukigara,,
+oi,甥,おい,きょうだいの息子,Nephew,https://kosekimegane.com/guide-tsuzukigara,,
+mei,姪,めい,きょうだいの娘,Niece,https://kosekimegane.com/guide-tsuzukigara,,
+oji-elder,伯父,おじ,父や母の兄,"Uncle, elder brother of a parent",https://kosekimegane.com/guide-tsuzukigara,,
+oji-younger,叔父,おじ,父や母の弟,"Uncle, younger brother of a parent",https://kosekimegane.com/guide-tsuzukigara,,
+oba-elder,伯母,おば,父や母の姉,"Aunt, elder sister of a parent",https://kosekimegane.com/guide-tsuzukigara,,
+oba-younger,叔母,おば,父や母の妹,"Aunt, younger sister of a parent",https://kosekimegane.com/guide-tsuzukigara,,
+yoshi,養子,ようし,養子縁組をした子,Adopted son or child,https://kosekimegane.com/guide-tsuzukigara,,
+muko-yoshi,婿養子,むこようし,娘と結婚して、養子になった人,Son-in-law adopted into his wife’s family,https://kosekimegane.com/guide-tsuzukigara,Q6933584,exact
+nyufu,入夫,にゅうふ,女の戸主の家に、結婚して入った夫,Husband who joined the household of a woman who was its head,https://kosekimegane.com/guide-tsuzukigara,,
+hentaigana,変体仮名,へんたいがな,今は使わない形の、昔のひらがな,"Old forms of hiragana, no longer in use",https://kosekimegane.com/guide-moji,Q607460,exact

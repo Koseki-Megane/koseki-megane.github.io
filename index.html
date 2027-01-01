@@ -1,0 +1,63 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Open data for old Japanese records: kana, eras, calendar, villages</title>
+<meta name="description" content="Free CSV files for reading old Japanese records: 286 hentaigana, 248 eras, the calendar from 701 to 1872 and 14,806 former towns and villages.">
+<link rel="canonical" href="https://koseki-megane.github.io/">
+<link rel="icon" href="logo.svg" type="image/svg+xml">
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#fffdf8;color:#40322f;font:18px/1.6 system-ui,-apple-system,"Hiragino Sans","Noto Sans JP",sans-serif}
+.w{max-width:880px;margin:0 auto;padding:0 20px}
+header{background:#fff1da;padding:40px 0 36px}
+header img{width:56px;height:56px;display:block;margin-bottom:16px}
+h1{font-size:clamp(28px,5vw,42px);line-height:1.2;margin:0 0 12px;text-wrap:balance}
+header p{margin:0;max-width:60ch}
+h2{font-size:26px;line-height:1.3;margin:48px 0 12px}
+a{color:#a83a0b;text-underline-offset:3px}
+a:focus-visible{outline:3px solid #cf4a12;outline-offset:3px;border-radius:3px}
+ul.f{list-style:none;margin:0;padding:0}
+ul.f li{display:grid;grid-template-columns:270px 1fr;gap:2px 24px;padding:14px 0;border-bottom:1px solid #ecdcc4}
+ul.f a{font-weight:700;overflow-wrap:anywhere}
+pre{background:#40322f;color:#fff6e4;padding:18px 20px;border-radius:12px;overflow-x:auto;font-size:16px}
+footer{margin-top:56px;padding:28px 0 40px;background:#fff1da}
+footer p{margin:0 0 8px}
+@media(max-width:640px){ul.f li{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<header><div class="w"><img src="logo.svg" alt=""><h1>Open data for reading old Japanese records</h1><p>Old kana, eras, calendars, village names and family register terms, ready to drop into your project. Free to reuse, no sign-up.</p></div></header>
+<main class="w">
+<h2>Download the data</h2>
+<ul class="f">
+<li><a href="data/hentaigana.csv" download>hentaigana.csv</a><span>All 286 hentaigana in Unicode, with parent kanji and sounds</span></li>
+<li><a href="data/eras.csv" download>eras.csv</a><span>All 248 Japanese eras, with readings, start and end dates</span></li>
+<li><a href="data/calendar.csv" download>calendar.csv</a><span>The old calendar from 701 to 1872: first day, leap month and month lengths</span></li>
+<li><a href="data/former-municipalities.csv" download>former-municipalities.csv</a><span>14,806 towns and villages that have disappeared since 1920, with the municipality that holds the area today</span></li>
+<li><a href="data/years.csv" download>years.csv</a><span>Era years and Western years, from Tenpō to Reiwa</span></li>
+<li><a href="data/terms.csv" download>terms.csv</a><span>38 family register terms, with readings, meanings and Wikidata links</span></li>
+<li><a href="data/characters.csv" download>characters.csv</a><span>65 old numerals, old kanji and the parent kanji of today’s hiragana</span></li>
+<li><a href="data/koseki.ttl" download>koseki.ttl</a><span>Characters, terms and eras as linked data (SKOS)</span></li>
+</ul>
+<h2>Learn to read old kana with Anki</h2>
+<p>Two free decks for the <a href="https://apps.ankiweb.net/">Anki</a> flashcard app: <a href="anki/hentaigana-286.apkg" download>the 286 hentaigana</a>, with the font included, and <a href="anki/koseki-terms.apkg" download>56 register terms and old kanji</a>.</p>
+<h2>Convert an old date with Python</h2>
+<pre><code>$ python3 examples/japanese_date.py 天保 3 閏11 10
+1832-12-31</code></pre>
+<p>The <a href="examples/japanese_date.py">script</a> needs no other package. It covers 701 to 1872, leap months included.</p>
+<h2>Look something up without downloading</h2>
+<p>These free pages on the Koseki Megane website use the same data:</p>
+<ul>
+<li><a href="https://kosekimegane.com/en/japanese-date-converter">Japanese date converter</a>, to the day, in both directions</li>
+<li><a href="https://kosekimegane.com/en/hentaigana-chart">Hentaigana chart</a>, by sound</li>
+<li><a href="https://kosekimegane.com/en/japanese-village-finder">Japanese village finder</a>, for places that no longer exist</li>
+</ul>
+<h2>Reuse and credit</h2>
+<p>The files are under <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>: use them anywhere, also commercially, and credit “Koseki Megane”. Two files keep the license of their source: calendar.csv is under <a href="https://www.gnu.org/licenses/old-licenses/lgpl-2.1.html">LGPL 2.1</a>, from <a href="https://github.com/MenoData/Time4J">Time4J</a>, and former-municipalities.csv is under <a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a>, from the <a href="https://geoshape.ex.nii.ac.jp/city/">Geoshape municipality dataset</a> by CODH.</p>
+<p>AI was used to prepare the files. They have not been reviewed by an outside expert. Corrections are welcome on <a href="https://github.com/Koseki-Megane/koseki-megane.github.io">GitHub</a>.</p>
+</main>
+<footer><div class="w"><p>Made by <a href="https://kosekimegane.com/en">Koseki Megane</a>, which turns a photo of an old Japanese family register into plain language.</p><p lang="ja">日本語の説明は<a href="https://kosekimegane.com/data">戸籍めがねのオープンデータ</a>へ。</p></div></footer>
+</body>
+</html>
